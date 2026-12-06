@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00243f">
+  <title>Bilgi İşlem Daire Başkanlığı & Yönetim Konsolu | KTÜ</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ktu-navy: #00243f;
+      --ktu-navy-dark: #00182c;
+      --ktu-blue: #005a9c;
+      --ktu-blue-hover: #00487c;
+      --ktu-accent: #1b71ac;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --paper: #ffffff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--slate-800);
+      background-color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    ul { list-style: none; }
+
+    /* Top Identity Bar */
+    .topbar {
+      background: var(--ktu-navy-dark);
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar__unit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .topbar__tag {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 1px 8px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header (assets/css/site-header.css) */
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-brand img {
+      height: 42px;
+      width: auto;
+    }
+    .header-brand__sep {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .header-brand__title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .header-brand__sub {
+      font-size: 11.5px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Admin Snapshot in Header */
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .admin-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px 14px 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .admin-avatar {
+      width: 36px;
+      height: 36px;
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    .admin-details {
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .admin-meta {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .btn-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      height: 36px;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fca5a5;
+      transition: all .15s;
+    }
+    .btn-logout:hover {
+      background: rgba(220, 38, 38, 0.35);
+      color: #ffffff;
+    }
+
+    /* Sub Navigation Bar */
+    .semester-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 0;
+    }
+    .semester-bar__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cur-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+    .quick-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12.5px;
+    }
+    .stat-pair {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-pair__label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-pair__val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      font-family: var(--mono);
+    }
+
+    /* Layout Grid */
+    .page-layout {
+      max-width: 1440px;
+      width: 100%;
+      margin: 24px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Side Nav */
+    .side-nav {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .side-nav__head {
+      padding: 14px 18px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .side-nav__menu {
+      padding: 8px 0;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-700);
+      border: none;
+      background: transparent;
+      text-align: left;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .nav-btn:hover {
+      background: var(--slate-50);
+      color: var(--ktu-blue);
+    }
+    .nav-btn.is-active {
+      background: #eff6ff;
+      color: var(--ktu-blue);
+      font-weight: 600;
+      border-left-color: var(--ktu-blue);
+    }
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .nav-btn__badge {
+      margin-left: auto;
+      background: var(--ktu-blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+    .card__header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .card__title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Post Creation Form */
+    .post-form-body {
+      padding: 24px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-control {
+      height: 42px;
+      padding: 0 14px;
+      font-size: 14px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--slate-800);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ktu-blue);
+      box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.12);
+    }
+    textarea.form-control {
+      height: auto;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-200);
+    }
+    .form-checks {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .check-label input {
+      accent-color: var(--ktu-blue);
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-publish {
+      height: 44px;
+      padding: 0 24px;
+      background: var(--ktu-blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .15s;
+    }
+    .btn-publish:hover {
+      background: var(--ktu-blue-hover);
+    }
+
+    /* Post Management List */
+    .filter-bar {
+      padding: 12px 20px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .search-input {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      width: 260px;
+      background: #ffffff;
+    }
+
+    .post-item {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background .12s;
+    }
+    .post-item:last-child {
+      border-bottom: none;
+    }
+    .post-item:hover {
+      background: #fafcff;
+    }
+
+    .post-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      flex-wrap: wrap;
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cat--academic { background: #e0f2fe; color: #0369a1; }
+    .cat--admin { background: #fef3c7; color: #b45309; }
+    .cat--it { background: #ecfdf5; color: #047857; }
+    .cat--event { background: #f3e8ff; color: #6b21a8; }
+
+    .ebys-code {
+      font-family: var(--mono);
+      color: var(--slate-500);
+    }
+    .post-date {
+      color: var(--slate-400);
+    }
+    .post-title-txt {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+      line-height: 1.35;
+    }
+    .post-summary-txt {
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+    .post-btn-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-item-act {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--slate-300);
+      border-radius: 3px;
+      background: #ffffff;
+      color: var(--slate-700);
+      transition: all .15s;
+    }
+    .btn-item-act:hover {
+      border-color: var(--ktu-navy);
+      color: var(--ktu-navy);
+    }
+    .btn-item-act--del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Right Column / System Health */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .metric-item {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .metric-item:last-child {
+      border-bottom: none;
+    }
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .metric-name {
+      color: var(--slate-800);
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .metric-bar {
+      height: 6px;
+      background: var(--slate-200);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* Log Stream */
+    .log-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 11.5px;
+      font-family: var(--mono);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .log-item:last-child {
+      border-bottom: none;
+    }
+    .log-time {
+      color: var(--slate-400);
+      font-size: 10.5px;
+    }
+    .log-text {
+      color: var(--slate-700);
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 20px;
+      background: var(--ktu-navy);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--success);
+      z-index: 999;
+    }
+    .toast-msg.is-active {
+      display: flex;
+    }
+
+    /* Yönetim tabloları */
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .admin-table th {
+      padding: 11px 14px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: #fafcff;
+    }
+    .admin-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Modallar */
+    .modal-open {
+      overflow: hidden;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.is-open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    .modal-panel--narrow {
+      max-width: 470px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--ktu-navy);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .modal-head p {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #bfdbfe;
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 15px;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      flex-shrink: 0;
+    }
+    .post-view-body {
+      white-space: pre-line;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--slate-700);
+    }
+    .post-view-summary {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--ktu-blue);
+      background: var(--slate-50);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--slate-600);
+    }
+    .btn-danger {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Kullanıcı yönetimi */
+    .user-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .user-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--slate-600);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn.is-active {
+      border-color: var(--ktu-navy);
+      background: var(--ktu-navy);
+      color: #ffffff;
+    }
+    .tab-btn span {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      opacity: 0.8;
+    }
+    .info-banner {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      background: #eff6ff;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--slate-700);
+    }
+    .form-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--slate-500);
+    }
+    .password-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border: 1px solid var(--slate-300);
+      border-radius: 12px;
+      background: var(--slate-50);
+      color: var(--slate-600);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+    .btn-generate {
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--ktu-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-generate:hover {
+      border-color: var(--ktu-blue);
+      background: #eff6ff;
+    }
+    .admin-pass-form .form-group {
+      margin-bottom: 0;
+    }
+    .admin-pass-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      background: var(--slate-50);
+    }
+    .admin-pass-form__state {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+    .admin-pass-form__state.is-saved {
+      color: var(--success);
+      font-weight: 700;
+    }
+    .users-body {
+      padding: 16px 20px 20px;
+    }
+    .empty-cell {
+      padding: 28px 16px !important;
+      text-align: center;
+      color: var(--slate-500);
+    }
+
+    /* Ağ ve güvenlik */
+    .security-body {
+      padding: 20px;
+    }
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .security-card {
+      padding: 13px;
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      background: var(--slate-50);
+    }
+    .security-card__label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+    .security-card__value {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .security-card__note {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--slate-500);
+    }
+    .card__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobil modül seçici */
+    .mobile-module-bar {
+      display: none;
+    }
+    .mobile-module-inner {
+      max-width: 1440px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mobile-module-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+    .mobile-module-select {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--ktu-navy);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1180px) {
+      .page-layout {
+        grid-template-columns: 220px 1fr;
+      }
+      .right-col {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin-top: 16px;
+      }
+      .side-nav {
+        display: none;
+      }
+      .right-col {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .mobile-module-bar {
+        display: block;
+      }
+      .security-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .admin-pass-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar__inner,
+      .site-header__inner,
+      .semester-bar__inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .topbar__links,
+      .topbar__tag {
+        display: none;
+      }
+      .header-brand {
+        gap: 10px;
+      }
+      .header-brand img {
+        height: 34px;
+      }
+      .header-brand__sep {
+        display: none;
+      }
+      .header-brand__title {
+        font-size: 14px;
+      }
+      .header-brand__sub {
+        font-size: 10px;
+      }
+      .admin-details {
+        display: none;
+      }
+      .admin-badge {
+        padding: 5px;
+      }
+      .quick-stats {
+        display: none;
+      }
+      .cur-status {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .post-form-body {
+        padding: 16px;
+      }
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .form-checks {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn-publish {
+        width: 100%;
+        justify-content: center;
+      }
+      .filter-bar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .post-btn-actions {
+        flex-wrap: wrap;
+      }
+      .card__header {
+        padding: 14px 16px;
+      }
+      .card__actions {
+        width: 100%;
+      }
+      .card__actions .btn-item-act,
+      .card__actions .btn-publish {
+        flex: 1;
+        justify-content: center;
+      }
+      .user-toolbar {
+        padding: 12px 16px;
+      }
+      .user-toolbar .search-input {
+        width: 100%;
+      }
+      .users-body,
+      .security-body {
+        padding: 14px 16px 16px;
+      }
+      .security-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-overlay {
+        align-items: flex-end;
+        padding: 12px;
+      }
+      .modal-panel {
+        max-height: 94vh;
+        border-radius: 8px 8px 0 0;
+      }
+      .modal-head {
+        padding: 14px 16px;
+      }
+      .modal-body {
+        padding: 16px;
+      }
+      .modal-footer {
+        padding: 12px 16px;
+      }
+      .modal-footer .btn-publish,
+      .modal-footer .btn-item-act,
+      .modal-footer .btn-danger {
+        flex: 1;
+        justify-content: center;
+      }
+      .toast-msg {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+      }
+      .card__title {
+        font-size: 15px;
+      }
+      .mobile-module-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #ffffff;
+        border-bottom: 1px solid var(--slate-200);
+      }
+      .security-grid,
+      .admin-pass-form {
+        grid-template-columns: 1fr;
+      }
+      .admin-pass-form .btn-publish {
+        width: 100%;
+        justify-content: center;
+      }
+      .user-manager-table,
+      .user-manager-table tbody,
+      .user-manager-table tr,
+      .user-manager-table td {
+        display: block;
+        width: 100%;
+      }
+      .user-manager-table thead {
+        display: none;
+      }
+      .user-manager-table tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--slate-200);
+      }
+      .user-manager-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+      .user-manager-table td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+        border-bottom: 0;
+        font-size: 12.5px;
+      }
+      .user-manager-table td::before {
+        content: attr(data-label);
+        flex: 0 0 96px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--slate-500);
+        padding-top: 2px;
+      }
+      .user-manager-table td:last-child {
+        padding-top: 10px;
+      }
+      .user-manager-table .row-actions {
+        justify-content: flex-end;
+      }
+      .user-manager-table .empty-cell {
+        justify-content: center;
+      }
+      .user-manager-table .empty-cell::before {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/site-header.css">
+</head>
+<body>
+
+  <!-- Kurumsal Üst Bilgi Çubuğu -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <nav class="topbar__links" aria-label="Kurumsal bağlantılar">
+        <a href="https://www.ktu.edu.tr/arastirmauniversitesi" target="_blank" rel="noopener noreferrer">Araştırma
+          Üniversitesi</a>
+        <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer">Kütüphane</a>
+        <a href="https://uek.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UZEM</a>
+        <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer">Akademik
+          Takvim</a>
+      </nav>
+      <nav class="topbar__actions" aria-label="Dil ve hesap bağlantıları">
+        <a href="https://www.ktu.edu.tr/en" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+
+      <div class="site-header__navigation">
+        <nav class="primary-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html#universite">Üniversite</a></li>
+            <li><a href="index.html#akademik">Akademik</a></li>
+            <li><a href="index.html#kampus">Kampüs</a></li>
+            <li><a href="index.html#duyurular">Duyurular</a></li>
+            <li><a href="index.html#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <div class="header-user">
+            <div class="header-user__badge">
+              <img class="header-user__avatar" id="headerUserAvatar" src="assets/logo.png" alt="Profil resmi">
+              <div class="header-user__info">
+                <span class="header-user__name" id="headerUserName">Yönetici / BİDB</span>
+                <span class="header-user__role" id="headerUserRole">Sistem Yöneticisi · admin</span>
+              </div>
+            </div>
+          </div>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            aria-label="Menüyü aç">
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle"
+    aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="mobile-menu__brand" href="index.html" data-menu-link
+        aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Menüyü kapat">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="mobile-menu__body">
+      <h2 class="sr-only" id="mobileMenuTitle">Site menüsü</h2>
+      <p class="eyebrow">Menü</p>
+      <nav aria-label="Mobil ana menü">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#universite" data-menu-link><span aria-hidden="true">01</span>Üniversite</a></li>
+          <li><a href="index.html#akademik" data-menu-link><span aria-hidden="true">02</span>Akademik</a></li>
+          <li><a href="index.html#kampus" data-menu-link><span aria-hidden="true">03</span>Kampüs</a></li>
+          <li><a href="index.html#duyurular" data-menu-link><span aria-hidden="true">04</span>Duyurular</a></li>
+          <li><a href="index.html#iletisim" data-menu-link><span aria-hidden="true">05</span>İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__actions">
+        <div class="mobile-menu__user">
+          <img class="header-user__avatar" id="mobileHeaderUserAvatar" src="assets/logo.png" alt="Profil resmi">
+          <div class="header-user__info">
+            <span class="header-user__name" id="mobileHeaderUserName">Yönetici / BİDB</span>
+            <span class="header-user__role" id="mobileHeaderUserRole">Sistem Yöneticisi · admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-menu__contact">
+        <p><a href="tel:+904623773000">+90 462 377 30 00</a></p>
+        <p><a href="mailto:kik@ktu.edu.tr">kik@ktu.edu.tr</a></p>
+        <p>Kanuni Kampüsü, 61080 Ortahisar / Trabzon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semester Info Strip -->
+  <div class="semester-bar">
+    <div class="semester-bar__inner">
+      <div class="cur-status">
+        <span class="status-chip">
+          <span style="width:6px;height:6px;background:var(--success);border-radius:50%;display:inline-block"></span>
+          Merkezi Servisler: Normal / Kesintisiz (99.98% Uptime)
+        </span>
+        <span style="color:var(--slate-600)">Sunucu: <strong>db-cluster-01.ktu.edu.tr</strong></span>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-pair">
+          <span class="stat-pair__label">Yayındaki Duyurular</span>
+          <span class="stat-pair__val" id="statPostCount">4 Duyuru</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">Aktif SSO Oturumları</span>
+          <span class="stat-pair__val">3,428 Bağlantı</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">Eduroam Aktif Cihaz</span>
+          <span class="stat-pair__val">18,640</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">EBYS E-İmza Servisi</span>
+          <span class="stat-pair__val" style="color:var(--success)">Çevrim İçi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil modül seçici -->
+  <div class="mobile-module-bar">
+    <div class="mobile-module-inner">
+      <label class="mobile-module-label" for="adminMobileNav">Modül</label>
+        <select id="adminMobileNav" class="mobile-module-select">
+          <option value="">Modül seçiniz...</option>
+          <option value="posts">Duyuru / Post Yönetimi</option>
+          <option value="published">Yayınlanan Duyurular</option>
+          <option value="users">Kullanıcı &amp; Roller</option>
+        <option value="security">Ağ &amp; Güvenlik</option>
+        <option value="logs">Sistem Günlükleri</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Page Layout -->
+  <div class="page-layout">
+    <!-- Left Navigation -->
+    <aside class="side-nav">
+      <div class="side-nav__head">Yönetim Menüsü</div>
+      <div class="side-nav__menu">
+        <button class="nav-btn is-active" id="btnShowPosts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          <span>Duyuru / Post Yayınla</span>
+        </button>
+        <button class="nav-btn" id="btnShowPublished">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Yayınlanan Duyurular</span>
+          <span class="nav-btn__badge" id="menuCountBadge">4</span>
+        </button>
+        <div style="height:1px;background:var(--slate-200);margin:8px 0;"></div>
+        <button class="nav-btn" id="btnShowUsers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Kullanıcı & Roller</span>
+          <span class="nav-btn__badge" id="userMenuBadge">9</span>
+        </button>
+        <button class="nav-btn" id="btnShowSecurity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Ağ & Güvenlik</span>
+        </button>
+        <button class="nav-btn" id="btnShowLogs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Sistem Günlükleri (Logs)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Post Creation Card -->
+      <section class="card" id="composerSection">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Yeni Kurumsal Duyuru / Post Oluştur
+          </div>
+          <span style="font-size:12px;color:var(--slate-500)">EBYS Entegrasyonlu Resmî Yayın</span>
+        </div>
+
+        <form class="post-form-body" id="createPostForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="postTitle">Duyuru Başlığı</label>
+              <input type="text" id="postTitle" class="form-control" placeholder="Örn: 2026–2027 Güz Yarıyılı Final Sınav Takvimi" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="postCategory">Kategori</label>
+              <select id="postCategory" class="form-control">
+                <option value="Akademik">Akademik & Sınavlar</option>
+                <option value="Öğrenci">Öğrenci İşleri & Burs</option>
+                <option value="Rektörlük">Rektörlük & Yönetim</option>
+                <option value="Etkinlik">Kariyer, Konferans & Etkinlik</option>
+                <option value="Sistem">Bilgi İşlem & Sistem Bakım</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="postTarget">Hedef Kitle</label>
+              <select id="postTarget" class="form-control">
+                <option value="all">Tüm Üniversite (Ana Sayfa & Portallar)</option>
+                <option value="student">Yalnızca Öğrenciler (ÖBS)</option>
+                <option value="teacher">Yalnızca Akademik Personel (ABS)</option>
+                <option value="staff">İdari Personel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="postEbys">EBYS Sayı / Evrak No (Opsiyonel)</label>
+              <input type="text" id="postEbys" class="form-control" placeholder="Örn: E-61080-2026/942">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postSummary">Kısa Özet (Manşet ve Portallar İçin)</label>
+            <input type="text" id="postSummary" class="form-control" placeholder="Duyurunun 1-2 cümlelik özeti" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="postContent">Detaylı İçerik Metni</label>
+            <textarea id="postContent" class="form-control" rows="4" placeholder="Duyuru metninin tamamını buraya yazınız..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <div class="form-checks">
+              <label class="check-label">
+                <input type="checkbox" id="pinToTop">
+                <span>Manşete Sabitle (Önemli Duyuru)</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="sendSmsNotification">
+                <span>Öğrenci & Personel Bildirim Gönder</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-publish">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Resmi Olarak Yayımla</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Published Posts List Card -->
+      <section class="card" id="postsListSection">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Sistemde Yayında Olan Duyurular
+          </div>
+          <span style="font-size:12px;color:var(--slate-500)">Gerçek Zamanlı Veri Yönetimi</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="postSearchInput" class="search-input" placeholder="Duyurularda ara (Başlık, Sayı No)...">
+          <div style="font-size:12px;color:var(--slate-500)">
+            Kayıtlı: <strong id="filterCountTxt">4</strong> duyuru listeleniyor
+          </div>
+        </div>
+
+        <div id="postsContainer">
+          <!-- Dinamik Duyurular JS ile buraya yüklenecek -->
+        </div>
+      </section>
+
+      <!-- Kullanıcı ve Rol Yönetimi -->
+      <section class="card" id="userManagerSection" style="display:none;">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Kullanıcı ve Rol Yönetimi
+          </div>
+          <div class="card__actions">
+            <button type="button" class="btn-publish" id="btnAddUser" style="height:38px;padding:0 16px;font-size:12.5px;">
+              + Yeni Kayıt
+            </button>
+          </div>
+        </div>
+
+        <div class="user-toolbar">
+          <div class="user-tabs">
+            <button type="button" class="tab-btn is-active" id="userTabStudents">
+              Öğrenciler <span id="studentCountBadge">5</span>
+            </button>
+            <button type="button" class="tab-btn" id="userTabTeachers">
+              Öğretim Elemanları <span id="teacherCountBadge">4</span>
+            </button>
+          </div>
+          <input type="search" id="userSearchInput" class="search-input" placeholder="Ad, numara veya birim ara...">
+        </div>
+
+        <div class="users-body">
+          <div class="info-banner">
+            Öğrenci ve öğretim elemanı kayıtları tarayıcınızda saklanır. Yeni kayıt eklerken veya düzenlerken giriş şifresi belirlenebilir; şifreler saklanmadan önce özetlenir.
+          </div>
+
+          <div class="table-responsive" id="studentsPane">
+            <table class="admin-table user-manager-table">
+              <thead>
+                <tr>
+                  <th>Öğrenci No</th>
+                  <th>Adı Soyadı</th>
+                  <th>Fakülte / Bölüm</th>
+                  <th>Sınıf</th>
+                  <th>Şifre</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-responsive" id="teachersPane" style="display:none;">
+            <table class="admin-table user-manager-table">
+              <thead>
+                <tr>
+                  <th>Sicil No</th>
+                  <th>Adı Soyadı</th>
+                  <th>Unvan</th>
+                  <th>Birim / Bölüm</th>
+                  <th>Şifre</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="teachersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ağ ve Güvenlik -->
+      <section class="card" id="securitySection" style="display:none;">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Ağ ve Güvenlik Durumu
+          </div>
+          <div class="card__actions">
+            <button type="button" class="btn-item-act" id="btnSecurityUpdate">Kuralları Güncelle</button>
+            <button type="button" class="btn-item-act" id="btnSecurityReport">Raporu İndir (CSV)</button>
+          </div>
+        </div>
+
+        <div class="security-body">
+          <div class="admin-pass-form">
+            <div class="form-group">
+              <label class="form-label" for="adminPasswordNew">Yönetici Giriş Şifresi</label>
+              <input type="password" id="adminPasswordNew" class="form-control" placeholder="Yeni şifre (en az 4 karakter)" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adminPasswordRepeat">Şifre Tekrarı</label>
+              <input type="password" id="adminPasswordRepeat" class="form-control" placeholder="Yeni şifreyi tekrar girin" autocomplete="new-password">
+            </div>
+            <button type="button" class="btn-publish" id="btnAdminPasswordSave" style="height:42px;padding:0 16px;font-size:12.5px;">Şifreyi Güncelle</button>
+            <div class="admin-pass-form__state" id="adminPasswordState">Giriş kullanıcı adı: <strong>admin</strong> · Varsayılan şifre etkin.</div>
+          </div>
+
+          <div class="security-grid">
+            <div class="security-card">
+              <span class="security-card__label">Kampüs Güvenlik Duvarı</span>
+              <span class="security-card__value">Aktif</span>
+              <span class="security-card__note">148 kural · 0 kritik uyarı</span>
+            </div>
+            <div class="security-card">
+              <span class="security-card__label">Eduroam / RADIUS</span>
+              <span class="security-card__value">Aktif</span>
+              <span class="security-card__note">18.640 cihaz bağlı</span>
+            </div>
+            <div class="security-card">
+              <span class="security-card__label">VPN Erişimi</span>
+              <span class="security-card__value">Aktif</span>
+              <span class="security-card__note">412 eşzamanlı oturum</span>
+            </div>
+            <div class="security-card">
+              <span class="security-card__label">İki Adımlı Doğrulama</span>
+              <span class="security-card__value">Zorunlu</span>
+              <span class="security-card__note">Tüm yönetici hesapları</span>
+            </div>
+          </div>
+
+          <div class="info-banner" id="securityLastUpdate">
+            Son politika güncellemesi: 24 Kasım 2026 · 12:30
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table" id="securityTable">
+              <thead>
+                <tr>
+                  <th>Kural / Politika</th>
+                  <th>Kapsam</th>
+                  <th>Durum</th>
+                  <th>Son Güncelleme</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Eduroam RADIUS kimlik doğrulama</td>
+                  <td>Kampüs geneli</td>
+                  <td><span class="status-chip">Aktif</span></td>
+                  <td>24.11.2026</td>
+                </tr>
+                <tr>
+                  <td>VPN erişim politikası</td>
+                  <td>İdari personel</td>
+                  <td><span class="status-chip">Aktif</span></td>
+                  <td>22.11.2026</td>
+                </tr>
+                <tr>
+                  <td>E-posta spam ve antivirüs filtresi</td>
+                  <td>Tüm birimler</td>
+                  <td><span class="status-chip">Aktif</span></td>
+                  <td>21.11.2026</td>
+                </tr>
+                <tr>
+                  <td>Veritabanı erişim kuralı</td>
+                  <td>BYS kümesi</td>
+                  <td><span class="status-chip">İzleniyor</span></td>
+                  <td>20.11.2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sistem Günlükleri -->
+      <section class="card" id="logsSection" style="display:none;">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Son 24 Saat Sistem Günlükleri
+          </div>
+          <div class="card__actions">
+            <button type="button" class="btn-item-act" id="btnLogsReport">Denetim Raporu İndir (CSV)</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="logsTable">
+            <thead>
+              <tr>
+                <th>Zaman</th>
+                <th>IP Adresi</th>
+                <th>Servis</th>
+                <th>Olay</th>
+                <th>Düzey</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Right Sidebar / Server & Security Logs -->
+    <aside class="right-col">
+
+      <!-- Server Metrics -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__title" style="font-size:14.5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            Kampüs Sunucu Metrikleri
+          </div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name">BYS PostgreSQL Kümesi</span>
+            <span class="metric-val" style="color:var(--success);">%28 / %100</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-bar-fill" style="width: 28%; background: var(--success);"></div>
+          </div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name">UZEM Moodle Sunucuları</span>
+            <span class="metric-val" style="color:var(--warning);">%64 / %100</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-bar-fill" style="width: 64%; background: var(--warning);"></div>
+          </div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name">Eduroam / Radius Ağ Yükü</span>
+            <span class="metric-val" style="color:var(--ktu-blue);">%45 / %100</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-bar-fill" style="width: 45%; background: var(--ktu-blue);"></div>
+          </div>
+        </div>
+
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name">E-Posta Ağ Geçidi (Spam/Antivirüs)</span>
+            <span class="metric-val" style="color:var(--success);">Temiz (%18)</span>
+          </div>
+          <div class="metric-bar">
+            <div class="metric-bar-fill" style="width: 18%; background: var(--success);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Activity Log -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__title" style="font-size:14.5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Son Sistem Günlükleri
+          </div>
+        </div>
+
+        <div class="log-item">
+          <span class="log-time">12:20:14 · 193.140.16.84</span>
+          <span class="log-text">Prof. Dr. Ahmet YILMAZ: BİL 301 not çizelgesi kaydedildi.</span>
+        </div>
+
+        <div class="log-item">
+          <span class="log-time">12:18:02 · 193.140.16.12</span>
+          <span class="log-text">ÖBS Servisi: 412984 no'lu öğrenci karekodlu belge üretti.</span>
+        </div>
+
+        <div class="log-item">
+          <span class="log-time">12:10:45 · 193.140.16.2</span>
+          <span class="log-text">BİDB Yedekleme: Gece artımlı veri tabanı yedeği doğrulandı.</span>
+        </div>
+
+        <div class="log-item">
+          <span class="log-time">11:55:19 · 193.140.16.90</span>
+          <span class="log-text">EBYS Entegrasyonu: E-61080 sayılı yazı onaylandı.</span>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Duyuru Görüntüleme Modalı -->
+  <div class="modal-overlay" id="postViewModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="viewPostTitle">Duyuru</h3>
+          <p id="viewPostMetaLine"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="post-view-summary" id="viewPostSummary"></div>
+        <div class="post-view-body" id="viewPostContent"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-publish" data-close-modal style="height:38px;padding:0 18px;font-size:13px;">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duyuru Düzenleme Modalı -->
+  <div class="modal-overlay" id="postEditModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3>Duyuruyu Düzenle</h3>
+          <p>Yayındaki içerik üzerinde değişiklik yapın</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <form id="postEditForm">
+        <div class="modal-body">
+          <input type="hidden" id="editPostId">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="editPostTitle">Duyuru Başlığı</label>
+              <input type="text" id="editPostTitle" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editPostCategory">Kategori</label>
+              <select id="editPostCategory" class="form-control">
+                <option value="Akademik">Akademik & Sınavlar</option>
+                <option value="Öğrenci">Öğrenci İşleri & Burs</option>
+                <option value="Rektörlük">Rektörlük & Yönetim</option>
+                <option value="Etkinlik">Kariyer, Konferans & Etkinlik</option>
+                <option value="Sistem">Bilgi İşlem & Sistem Bakım</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="editPostTarget">Hedef Kitle</label>
+              <select id="editPostTarget" class="form-control">
+                <option value="all">Tüm Üniversite (Ana Sayfa & Portallar)</option>
+                <option value="student">Yalnızca Öğrenciler (ÖBS)</option>
+                <option value="teacher">Yalnızca Akademik Personel (ABS)</option>
+                <option value="staff">İdari Personel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editPostEbys">EBYS Sayı / Evrak No</label>
+              <input type="text" id="editPostEbys" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editPostSummary">Kısa Özet</label>
+            <input type="text" id="editPostSummary" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editPostContent">Detaylı İçerik</label>
+            <textarea id="editPostContent" class="form-control" rows="5" required></textarea>
+          </div>
+          <label class="check-label" style="margin-bottom:18px;">
+            <input type="checkbox" id="editPostPinned">
+            <span>Manşete Sabitle (Önemli Duyuru)</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-item-act" data-close-modal>Vazgeç</button>
+          <button type="submit" class="btn-publish" style="height:38px;padding:0 18px;font-size:13px;">Değişiklikleri Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Kullanıcı Ekleme / Düzenleme Modalı -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="userModalTitle">Yeni Kayıt Ekle</h3>
+          <p id="userModalSub">Kullanıcı bilgilerini girin</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <form id="userForm">
+        <div class="modal-body">
+          <input type="hidden" id="userType" value="student">
+          <input type="hidden" id="userEditId">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" id="userNoLabel" for="userNo">Öğrenci No</label>
+              <input type="text" id="userNo" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userName">Adı Soyadı</label>
+              <input type="text" id="userName" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group" id="userTitleGroup" hidden>
+              <label class="form-label" for="userTitle">Unvan</label>
+              <select id="userTitle" class="form-control">
+                <option>Prof. Dr.</option>
+                <option>Doç. Dr.</option>
+                <option>Dr. Öğr. Üyesi</option>
+                <option>Öğr. Gör.</option>
+                <option>Arş. Gör.</option>
+              </select>
+            </div>
+            <div class="form-group" id="userUnitGroup">
+              <label class="form-label" id="userUnitLabel" for="userUnit">Fakülte / Bölüm</label>
+              <input type="text" id="userUnit" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group" id="userClassGroup">
+              <label class="form-label" for="userClass">Sınıf</label>
+              <select id="userClass" class="form-control">
+                <option>Hazırlık</option>
+                <option>1. Sınıf</option>
+                <option>2. Sınıf</option>
+                <option>3. Sınıf</option>
+                <option>4. Sınıf</option>
+                <option>Lisansüstü</option>
+              </select>
+            </div>
+            <div class="form-group" id="userStatusGroup">
+              <label class="form-label" for="userStatus">Durum</label>
+              <select id="userStatus" class="form-control">
+                <option>Aktif</option>
+                <option>İzinli</option>
+                <option>Pasif</option>
+                <option>Mezun</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="userPassword">Giriş Şifresi</label>
+              <input type="password" id="userPassword" class="form-control" placeholder="En az 4 karakter" autocomplete="new-password">
+              <span class="form-hint" id="userPasswordHint">Yeni kayıt için zorunludur. Düzenlemede boş bırakırsanız şifre değişmez.</span>
+              <button type="button" class="btn-generate" id="btnGeneratePassword">Rastgele Şifre Üret</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="userPasswordRepeat">Şifre Tekrarı</label>
+              <input type="password" id="userPasswordRepeat" class="form-control" placeholder="Şifreyi tekrar girin" autocomplete="new-password">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-item-act" data-close-modal>Vazgeç</button>
+          <button type="submit" class="btn-publish" style="height:38px;padding:0 18px;font-size:13px;">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Silme Onay Modalı -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-panel modal-panel--narrow">
+      <div class="modal-head">
+        <div>
+          <h3>İşlemi Onayla</h3>
+          <p>Bu işlem geri alınamaz</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmText" style="font-size:13.5px;line-height:1.6;color:var(--slate-600);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-item-act" data-close-modal>Vazgeç</button>
+        <button type="button" class="btn-danger" id="confirmActionBtn">Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="toastText">Duyuru başarıyla sisteme kaydedildi ve yayınlandı!</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function hashPassword(value) {
+        const text = "ktu-panel::" + String(value);
+        let a = 2166136261;
+        let b = 2654435769;
+        for (let i = 0; i < text.length; i += 1) {
+          const code = text.charCodeAt(i);
+          a = Math.imul(a ^ code, 16777619) >>> 0;
+          b = Math.imul(b + code + i, 2246822519) >>> 0;
+        }
+        a ^= a >>> 16;
+        a = Math.imul(a, 2246822507) >>> 0;
+        b ^= b >>> 13;
+        b = Math.imul(b, 3266489909) >>> 0;
+        return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0");
+      }
+
+      const DEMO_PASSWORD_HASH = hashPassword("123456");
+
+      const defaultPosts = [
+        {
+          id: 1,
+          title: "2026–2027 Güz Yarıyılı Final Sınav Takvimi Yayımlandı",
+          category: "Akademik",
+          target: "Tüm Üniversite",
+          ebys: "E-61080-2026/894",
+          date: "24 Kasım 2026 · 10:15",
+          summary: "Fakülte Yönetim Kurulu kararı uyarınca final sınavları Kanuni Kampüsü dersliklerinde yüz yüze icra edilecektir.",
+          content: "2026-2027 Güz yarıyılı final sınavları belirlenen takvim çerçevesinde yapılacaktır. Öğrenciler sınav salonlarını portalları üzerinden görüntüleyebilirler."
+        },
+        {
+          id: 2,
+          title: "Siber Vatan Programı 2027 Başvuruları Başladı",
+          category: "Öğrenci",
+          target: "Sadece Öğrenciler",
+          ebys: "E-61080-2026/812",
+          date: "22 Kasım 2026 · 14:30",
+          summary: "Siber güvenlik alanında uzmanlaşmak isteyen mühendislik öğrencileri için başvuru süreci açılmıştır.",
+          content: "Kalkınma Ajansı ve KTÜ iş birliğiyle yürütülen Siber Vatan programı için seçme sınavları Aralık ayı içerisinde gerçekleştirilecektir."
+        },
+        {
+          id: 3,
+          title: "Kariyer Günleri 2026 Sektör Buluşması",
+          category: "Etkinlik",
+          target: "Tüm Üniversite",
+          ebys: "E-61080-2026/750",
+          date: "18 Kasım 2026 · 09:00",
+          summary: "Prof. Dr. Osman Turan Kongre ve Kültür Merkezi'nde 40'tan fazla ulusal ve uluslararası firma öğrencilerle buluşuyor.",
+          content: "Staj, iş başvurusu ve mentorluk görüşmeleri için kayıtlar açılmıştır."
+        },
+        {
+          id: 4,
+          title: "Planlı Sistem Bakımı ve Veritabanı Optimizasyonu",
+          category: "Sistem",
+          target: "Tüm Üniversite",
+          ebys: "BİDB-2026/104",
+          date: "15 Kasım 2026 · 16:45",
+          summary: "29 Kasım Pazar gecesi 02:00–05:00 saatleri arasında merkezi kimlik doğrulama servisinde kısa süreli kesintiler yaşanabilir.",
+          content: "Sunucu kümesi ve disk depolama birimlerindeki bakım çalışması süresince acil işlemlerinizi önceden tamamlayınız."
+        }
+      ];
+
+      const defaultStudents = [
+        { id: "s-412984", no: "412984", name: "Burak ARSLAN", unit: "Mühendislik Fak. / Bilgisayar Mühendisliği", classLevel: "3. Sınıf", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "s-412985", no: "412985", name: "Zeynep KARA", unit: "Mühendislik Fak. / Bilgisayar Mühendisliği", classLevel: "3. Sınıf", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "s-412986", no: "412986", name: "Emre ÇELİK", unit: "Mühendislik Fak. / Elektrik-Elektronik Mühendisliği", classLevel: "2. Sınıf", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "s-412987", no: "412987", name: "Ayşe DEMİRTAŞ", unit: "Fen Fak. / Matematik", classLevel: "4. Sınıf", passwordHash: DEMO_PASSWORD_HASH, status: "İzinli" },
+        { id: "s-412988", no: "412988", name: "Murat YILDIZ", unit: "İktisadi ve İdari Bilimler Fak. / İşletme", classLevel: "1. Sınıf", passwordHash: DEMO_PASSWORD_HASH, status: "Pasif" }
+      ];
+
+      const defaultTeachers = [
+        { id: "t-AK-10492", no: "AK-10492", name: "Ahmet YILMAZ", title: "Prof. Dr.", unit: "Mühendislik Fak. / Bilgisayar Mühendisliği", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "t-AK-10831", no: "AK-10831", name: "Selçuk ÖZTÜRK", title: "Doç. Dr.", unit: "Mühendislik Fak. / Bilgisayar Mühendisliği", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "t-AK-11240", no: "AK-11240", name: "Elif ŞAHİN", title: "Dr. Öğr. Üyesi", unit: "Fen Fak. / Matematik", passwordHash: DEMO_PASSWORD_HASH, status: "Aktif" },
+        { id: "t-AK-09655", no: "AK-09655", name: "Mehmet KORKMAZ", title: "Prof. Dr.", unit: "Mühendislik Fak. / Elektrik-Elektronik Mühendisliği", passwordHash: DEMO_PASSWORD_HASH, status: "İzinli" }
+      ];
+
+      const adminLogs = [
+        { time: "24.11.2026 12:20:14", ip: "193.140.16.84", service: "ABS", event: "Prof. Dr. Ahmet YILMAZ: BİL 301 not çizelgesi kaydedildi.", level: "Bilgi" },
+        { time: "24.11.2026 12:18:02", ip: "193.140.16.12", service: "ÖBS", event: "412984 no'lu öğrenci karekodlu belge üretti.", level: "Bilgi" },
+        { time: "24.11.2026 12:10:45", ip: "193.140.16.2", service: "BİDB", event: "Gece artımlı veri tabanı yedeği doğrulandı.", level: "Bilgi" },
+        { time: "24.11.2026 11:55:19", ip: "193.140.16.90", service: "EBYS", event: "E-61080 sayılı yazı onaylandı.", level: "Bilgi" },
+        { time: "24.11.2026 11:42:08", ip: "193.140.16.54", service: "SSO", event: "Başarısız giriş denemesi güvenlik duvarı tarafından engellendi.", level: "Uyarı" },
+        { time: "24.11.2026 11:30:51", ip: "193.140.16.7", service: "Eduroam", event: "RADIUS politikası yeniden yüklendi.", level: "Bilgi" },
+        { time: "24.11.2026 11:12:33", ip: "193.140.16.11", service: "BYS", event: "Veritabanı yükü %28 seviyesinde.", level: "Bilgi" },
+        { time: "24.11.2026 10:58:20", ip: "193.140.16.2", service: "Güvenlik", event: "Güvenlik duvarı kuralı güncellendi.", level: "Bilgi" }
+      ];
+
+      const toastMsg = document.getElementById("toastMsg");
+      const toastText = document.getElementById("toastText");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastMsg.classList.add("is-active");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toastMsg.classList.remove("is-active"), 3800);
+      }
+
+      function cloneData(data) {
+        return JSON.parse(JSON.stringify(data));
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const value = window.localStorage.getItem(key);
+          return value ? JSON.parse(value) : fallback;
+        } catch (error) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+          /* Depolama kapalıysa devam et. */
+        }
+      }
+
+      function formatNow() {
+        const now = new Date();
+        const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+        return now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear() + " · " +
+          String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      }
+
+      function downloadCSV(filename, rows) {
+        const content = rows.map((row) => {
+          return row.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(";");
+        }).join("\r\n");
+        const blob = new Blob(["\ufeff" + content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // LocalStorage senkronizasyonu
+      function loadPosts() {
+        const stored = readJSON("ktu_admin_posts", null);
+        return Array.isArray(stored) ? stored : cloneData(defaultPosts);
+      }
+
+      function savePosts(posts) {
+        writeJSON("ktu_admin_posts", posts);
+      }
+
+      let posts = loadPosts();
+
+      const postsContainer = document.getElementById("postsContainer");
+      const statPostCount = document.getElementById("statPostCount");
+      const filterCountTxt = document.getElementById("filterCountTxt");
+      const menuCountBadge = document.getElementById("menuCountBadge");
+      const postSearchInput = document.getElementById("postSearchInput");
+      const createPostForm = document.getElementById("createPostForm");
+
+      const categoryStyles = {
+        "Akademik": "cat--academic",
+        "Öğrenci": "cat--academic",
+        "Rektörlük": "cat--admin",
+        "Etkinlik": "cat--event",
+        "Sistem": "cat--it"
+      };
+
+      function renderPosts(filterTerm = "") {
+        postsContainer.innerHTML = "";
+        const term = filterTerm.toLowerCase();
+        const filtered = posts.filter((post) => {
+          const searchable = [post.title, post.ebys, post.summary]
+            .map((value) => String(value || "").toLowerCase())
+            .join(" ");
+          return searchable.includes(term);
+        }).sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+        statPostCount.textContent = posts.length + " Duyuru";
+        filterCountTxt.textContent = filtered.length;
+        menuCountBadge.textContent = posts.length;
+
+        if (filtered.length === 0) {
+          postsContainer.innerHTML = `
+            <div style="padding:32px;text-align:center;color:var(--slate-500);font-size:13.5px;">
+              Arama kriterinize uygun duyuru bulunamadı.
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((post) => {
+          const catClass = categoryStyles[post.category] || "cat--academic";
+          const pinBadge = post.pinned
+            ? '<span class="cat-badge" style="background:#fef3c7;color:#b45309;">Manşet</span>'
+            : "";
+          const el = document.createElement("div");
+          el.className = "post-item";
+          el.innerHTML = `
+            <div class="post-meta-row">
+              ${pinBadge}
+              <span class="cat-badge ${catClass}">${escapeHtml(post.category)}</span>
+              <span class="ebys-code">EBYS: ${escapeHtml(post.ebys || "Genel")}</span>
+              <span class="post-date">· ${escapeHtml(post.date)}</span>
+              <span style="margin-left:auto;font-size:11px;color:var(--slate-500);background:var(--slate-100);padding:2px 8px;border-radius:3px;">
+                ${escapeHtml(post.target)}
+              </span>
+            </div>
+            <div class="post-title-txt">${escapeHtml(post.title)}</div>
+            <div class="post-summary-txt">${escapeHtml(post.summary)}</div>
+            <div class="post-btn-actions">
+              <a href="duyuru-detay.html?id=${escapeHtml(String(post.id))}" target="_blank" class="btn-item-act" style="color:var(--ktu-blue);font-weight:700;">Sayfada Gör ↗</a>
+              <button type="button" class="btn-item-act" data-action="view" data-id="${escapeHtml(String(post.id))}">İçeriği Oku</button>
+              <button type="button" class="btn-item-act" data-action="edit" data-id="${escapeHtml(String(post.id))}">Düzenle</button>
+              <button type="button" class="btn-item-act btn-item-act--del" data-action="delete" data-id="${escapeHtml(String(post.id))}">Sil</button>
+            </div>
+          `;
+          postsContainer.appendChild(el);
+        });
+      }
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      renderPosts();
+
+      // Canlı Arama
+      postSearchInput.addEventListener("input", (e) => {
+        renderPosts(e.target.value.trim());
+      });
+
+      // Post Ekleme
+      createPostForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const title = byId("postTitle").value.trim();
+        const category = byId("postCategory").value;
+        const target = byId("postTarget").options[byId("postTarget").selectedIndex].text;
+        const ebys = byId("postEbys").value.trim() || ("E-61080-2026/" + Math.floor(100 + Math.random() * 900));
+        const summary = byId("postSummary").value.trim();
+        const content = byId("postContent").value.trim();
+        const pinned = byId("pinToTop").checked;
+        const notify = byId("sendSmsNotification").checked;
+
+        const newPost = {
+          id: Date.now(),
+          title,
+          category,
+          target,
+          ebys,
+          date: formatNow(),
+          summary,
+          content,
+          pinned,
+          notify
+        };
+
+        posts.unshift(newPost);
+        savePosts(posts);
+        renderPosts(postSearchInput.value.trim());
+        createPostForm.reset();
+
+        if (notify) {
+          showToast("Duyuru yayımlandı ve 32.450 kullanıcıya bildirim gönderildi.");
+        } else {
+          showToast("Duyuru başarıyla sisteme kaydedildi ve yayınlandı.");
+        }
+      });
+
+      // Modal altyapısı
+      const byId = (id) => document.getElementById(id);
+      const postViewModal = byId("postViewModal");
+      const postEditModal = byId("postEditModal");
+      const userModal = byId("userModal");
+      const confirmModal = byId("confirmModal");
+      const viewPostTitle = byId("viewPostTitle");
+      const viewPostMetaLine = byId("viewPostMetaLine");
+      const viewPostSummary = byId("viewPostSummary");
+      const viewPostContent = byId("viewPostContent");
+      const postEditForm = byId("postEditForm");
+      const editPostId = byId("editPostId");
+      const editPostTitle = byId("editPostTitle");
+      const editPostCategory = byId("editPostCategory");
+      const editPostTarget = byId("editPostTarget");
+      const editPostEbys = byId("editPostEbys");
+      const editPostSummary = byId("editPostSummary");
+      const editPostContent = byId("editPostContent");
+      const editPostPinned = byId("editPostPinned");
+      const confirmText = byId("confirmText");
+      const confirmActionBtn = byId("confirmActionBtn");
+
+      let lastFocused = null;
+
+      function openModal(modal) {
+        if (!modal) return;
+        lastFocused = document.activeElement;
+        modal.classList.add("is-open");
+        document.body.classList.add("modal-open");
+        const focusTarget = modal.querySelector("button, a, input, select, textarea");
+        window.setTimeout(() => {
+          if (focusTarget && modal.classList.contains("is-open")) focusTarget.focus();
+        }, 70);
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        if (!document.querySelector(".modal-overlay.is-open")) {
+          document.body.classList.remove("modal-open");
+        }
+        if (lastFocused && document.contains(lastFocused)) {
+          lastFocused.focus();
+        }
+        lastFocused = null;
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (event) => {
+          if (event.target === overlay) closeModal(overlay);
+        });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((button) => {
+        button.addEventListener("click", () => closeModal(button.closest(".modal-overlay")));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const opened = document.querySelector(".modal-overlay.is-open");
+        if (opened) closeModal(opened);
+      });
+
+      let pendingConfirm = null;
+
+      function askConfirm(message, onConfirm) {
+        pendingConfirm = onConfirm;
+        confirmText.textContent = message;
+        openModal(confirmModal);
+      }
+
+      confirmActionBtn.addEventListener("click", () => {
+        const action = pendingConfirm;
+        pendingConfirm = null;
+        closeModal(confirmModal);
+        if (typeof action === "function") action();
+      });
+
+      // Duyuru işlemleri
+      function getPostById(id) {
+        return posts.find((post) => String(post.id) === String(id));
+      }
+
+      function selectByValueOrText(select, value) {
+        const options = Array.from(select.options);
+        const option = options.find((item) => item.value === value || item.textContent.trim() === value);
+        if (option) {
+          select.value = option.value;
+          return;
+        }
+
+        if (String(value || "").toLowerCase().includes("öğrenci")) {
+          select.value = "student";
+        } else if (String(value || "").toLowerCase().includes("akademik")) {
+          select.value = "teacher";
+        } else if (String(value || "").toLowerCase().includes("idari")) {
+          select.value = "staff";
+        } else {
+          select.value = "all";
+        }
+      }
+
+      function openPostView(post) {
+        viewPostTitle.textContent = post.title;
+        viewPostMetaLine.textContent = post.category + " · EBYS: " + (post.ebys || "Genel") + " · " + post.date + " · " + post.target;
+        viewPostSummary.textContent = post.summary;
+        viewPostContent.textContent = post.content;
+        openModal(postViewModal);
+      }
+
+      function openPostEdit(post) {
+        editPostId.value = String(post.id);
+        editPostTitle.value = post.title;
+        selectByValueOrText(editPostCategory, post.category);
+        selectByValueOrText(editPostTarget, post.target);
+        editPostEbys.value = post.ebys || "";
+        editPostSummary.value = post.summary;
+        editPostContent.value = post.content;
+        editPostPinned.checked = Boolean(post.pinned);
+        openModal(postEditModal);
+      }
+
+      function deletePost(post) {
+        askConfirm(
+          '"' + post.title + '" başlıklı duyuruyu sistemden yayından kaldırmak istediğinize emin misiniz?',
+          () => {
+            posts = posts.filter((item) => String(item.id) !== String(post.id));
+            savePosts(posts);
+            renderPosts(postSearchInput.value.trim());
+            showToast("Duyuru yayından kaldırıldı.");
+          }
+        );
+      }
+
+      postsContainer.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const post = getPostById(button.dataset.id);
+        if (!post) return;
+
+        if (button.dataset.action === "view") openPostView(post);
+        if (button.dataset.action === "edit") openPostEdit(post);
+        if (button.dataset.action === "delete") deletePost(post);
+      });
+
+      postEditForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const post = getPostById(editPostId.value);
+        if (!post) {
+          showToast("Duyuru bulunamadı.");
+          return;
+        }
+
+        post.title = editPostTitle.value.trim();
+        post.category = editPostCategory.value;
+        post.target = editPostTarget.options[editPostTarget.selectedIndex].text;
+        post.ebys = editPostEbys.value.trim();
+        post.summary = editPostSummary.value.trim();
+        post.content = editPostContent.value.trim();
+        post.pinned = editPostPinned.checked;
+
+        savePosts(posts);
+        renderPosts(postSearchInput.value.trim());
+        closeModal(postEditModal);
+        showToast("Duyuru başarıyla güncellendi.");
+      });
+
+      // Görünüm yönetimi
+      const composerSection = byId("composerSection");
+      const postsListSection = byId("postsListSection");
+      const userManagerSection = byId("userManagerSection");
+      const securitySection = byId("securitySection");
+      const logsSection = byId("logsSection");
+      const btnShowPosts = byId("btnShowPosts");
+      const btnShowPublished = byId("btnShowPublished");
+      const btnShowUsers = byId("btnShowUsers");
+      const btnShowSecurity = byId("btnShowSecurity");
+      const btnShowLogs = byId("btnShowLogs");
+      const adminMobileNav = byId("adminMobileNav");
+      const navButtons = {
+        posts: btnShowPosts,
+        published: btnShowPublished,
+        users: btnShowUsers,
+        security: btnShowSecurity,
+        logs: btnShowLogs
+      };
+
+      function setActiveNav(view) {
+        Object.keys(navButtons).forEach((key) => {
+          navButtons[key].classList.toggle("is-active", key === view);
+        });
+      }
+
+      function showView(view) {
+        const postsVisible = view === "posts" || view === "published";
+        composerSection.style.display = postsVisible ? "block" : "none";
+        postsListSection.style.display = postsVisible ? "block" : "none";
+        userManagerSection.style.display = view === "users" ? "block" : "none";
+        securitySection.style.display = view === "security" ? "block" : "none";
+        logsSection.style.display = view === "logs" ? "block" : "none";
+        setActiveNav(view);
+
+        if (view === "users") renderUsers();
+        if (view === "logs") renderLogs();
+      }
+
+      function showPublishedPosts() {
+        showView("published");
+        window.setTimeout(() => {
+          postsListSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (window.matchMedia("(min-width: 861px)").matches) {
+            postSearchInput.focus({ preventScroll: true });
+          }
+        }, 60);
+      }
+
+      btnShowPosts.addEventListener("click", () => showView("posts"));
+      btnShowPublished.addEventListener("click", showPublishedPosts);
+      btnShowUsers.addEventListener("click", () => showView("users"));
+      btnShowSecurity.addEventListener("click", () => showView("security"));
+      btnShowLogs.addEventListener("click", () => showView("logs"));
+
+      if (adminMobileNav) {
+        adminMobileNav.addEventListener("change", (event) => {
+          const value = event.target.value;
+          if (value === "posts") showView("posts");
+          if (value === "published") showPublishedPosts();
+          if (value === "users") showView("users");
+          if (value === "security") showView("security");
+          if (value === "logs") showView("logs");
+          adminMobileNav.value = "";
+        });
+      }
+
+      // Kullanıcı ve rol yönetimi
+      const STUDENT_KEY = "ktu_admin_students_v2";
+      const TEACHER_KEY = "ktu_admin_teachers_v2";
+      let students = readJSON(STUDENT_KEY, null);
+      let teachers = readJSON(TEACHER_KEY, null);
+      if (!Array.isArray(students)) students = cloneData(defaultStudents);
+      if (!Array.isArray(teachers)) teachers = cloneData(defaultTeachers);
+
+      let usersTab = "students";
+
+      const studentsTableBody = byId("studentsTableBody");
+      const teachersTableBody = byId("teachersTableBody");
+      const studentsPane = byId("studentsPane");
+      const teachersPane = byId("teachersPane");
+      const userTabStudents = byId("userTabStudents");
+      const userTabTeachers = byId("userTabTeachers");
+      const studentCountBadge = byId("studentCountBadge");
+      const teacherCountBadge = byId("teacherCountBadge");
+      const userMenuBadge = byId("userMenuBadge");
+      const userSearchInput = byId("userSearchInput");
+      const btnAddUser = byId("btnAddUser");
+      const userForm = byId("userForm");
+      const userType = byId("userType");
+      const userEditId = byId("userEditId");
+      const userNo = byId("userNo");
+      const userName = byId("userName");
+      const userNoLabel = byId("userNoLabel");
+      const userUnitLabel = byId("userUnitLabel");
+      const userUnit = byId("userUnit");
+      const userTitleGroup = byId("userTitleGroup");
+      const userTitle = byId("userTitle");
+      const userClassGroup = byId("userClassGroup");
+      const userClass = byId("userClass");
+      const userStatus = byId("userStatus");
+      const userPassword = byId("userPassword");
+      const userPasswordRepeat = byId("userPasswordRepeat");
+      const userPasswordHint = byId("userPasswordHint");
+      const btnGeneratePassword = byId("btnGeneratePassword");
+      const userUnitGroup = byId("userUnitGroup");
+      const userStatusGroup = byId("userStatusGroup");
+      const userModalTitle = byId("userModalTitle");
+      const userModalSub = byId("userModalSub");
+
+      function statusChip(status) {
+        let background = "var(--success-bg)";
+        let color = "var(--success)";
+        let border = "#a7f3d0";
+
+        if (status === "İzinli") {
+          background = "var(--warning-bg)";
+          color = "var(--warning)";
+          border = "#fde68a";
+        } else if (status === "Pasif" || status === "Mezun") {
+          background = "var(--slate-100)";
+          color = "var(--slate-600)";
+          border = "var(--slate-300)";
+        }
+
+        return '<span class="status-chip" style="background:' + background + ';color:' + color + ';border-color:' + border + ';">' +
+          escapeHtml(status) + "</span>";
+      }
+
+      function findUserRecord(type, id) {
+        const list = type === "student" ? students : teachers;
+        return list.find((record) => String(record.id) === String(id));
+      }
+
+      function renderUsers() {
+        const query = userSearchInput.value.trim().toLowerCase();
+        const isStudents = usersTab === "students";
+
+        studentsPane.style.display = isStudents ? "block" : "none";
+        teachersPane.style.display = isStudents ? "none" : "block";
+        userTabStudents.classList.toggle("is-active", isStudents);
+        userTabTeachers.classList.toggle("is-active", !isStudents);
+        btnAddUser.textContent = isStudents ? "+ Yeni Öğrenci" : "+ Yeni Öğretim Elemanı";
+        userSearchInput.placeholder = isStudents
+          ? "Ad, öğrenci no veya bölüm ara..."
+          : "Ad, sicil no veya birim ara...";
+
+        const filteredStudents = students.filter((record) => {
+          return [record.no, record.name, record.unit, record.classLevel, record.status]
+            .map((value) => String(value || "").toLowerCase())
+            .join(" ")
+            .includes(query);
+        });
+
+        const filteredTeachers = teachers.filter((record) => {
+          return [record.no, record.name, record.title, record.unit, record.status]
+            .map((value) => String(value || "").toLowerCase())
+            .join(" ")
+            .includes(query);
+        });
+
+        studentsTableBody.innerHTML = filteredStudents.length
+          ? filteredStudents.map((record) => {
+              return "<tr>" +
+                '<td data-label="Öğrenci No"><strong style="font-family:var(--mono);">' + escapeHtml(record.no) + "</strong></td>" +
+                '<td data-label="Adı Soyadı">' + escapeHtml(record.name) + "</td>" +
+                '<td data-label="Fakülte / Bölüm">' + escapeHtml(record.unit) + "</td>" +
+                '<td data-label="Sınıf">' + escapeHtml(record.classLevel) + "</td>" +
+                '<td data-label="Şifre"><span class="password-chip" title="Giriş şifresi yönetici tarafından belirlenir">••••••••</span></td>' +
+                '<td data-label="Durum">' + statusChip(record.status) + "</td>" +
+                '<td data-label="İşlem"><div class="row-actions">' +
+                  '<button type="button" class="btn-item-act user-edit" data-type="student" data-id="' + escapeHtml(record.id) + '">Düzenle</button>' +
+                  '<button type="button" class="btn-item-act btn-item-act--del user-delete" data-type="student" data-id="' + escapeHtml(record.id) + '">Sil</button>' +
+                "</div></td>" +
+              "</tr>";
+            }).join("")
+          : '<tr><td colspan="7" class="empty-cell">Arama kriterinize uygun öğrenci bulunamadı.</td></tr>';
+
+        teachersTableBody.innerHTML = filteredTeachers.length
+          ? filteredTeachers.map((record) => {
+              return "<tr>" +
+                '<td data-label="Sicil No"><strong style="font-family:var(--mono);">' + escapeHtml(record.no) + "</strong></td>" +
+                '<td data-label="Adı Soyadı">' + escapeHtml(record.name) + "</td>" +
+                '<td data-label="Unvan">' + escapeHtml(record.title) + "</td>" +
+                '<td data-label="Birim / Bölüm">' + escapeHtml(record.unit) + "</td>" +
+                '<td data-label="Şifre"><span class="password-chip" title="Giriş şifresi yönetici tarafından belirlenir">••••••••</span></td>' +
+                '<td data-label="Durum">' + statusChip(record.status) + "</td>" +
+                '<td data-label="İşlem"><div class="row-actions">' +
+                  '<button type="button" class="btn-item-act user-edit" data-type="teacher" data-id="' + escapeHtml(record.id) + '">Düzenle</button>' +
+                  '<button type="button" class="btn-item-act btn-item-act--del user-delete" data-type="teacher" data-id="' + escapeHtml(record.id) + '">Sil</button>' +
+                "</div></td>" +
+              "</tr>";
+            }).join("")
+          : '<tr><td colspan="7" class="empty-cell">Arama kriterinize uygun öğretim elemanı bulunamadı.</td></tr>';
+
+        studentCountBadge.textContent = students.length;
+        teacherCountBadge.textContent = teachers.length;
+        userMenuBadge.textContent = students.length + teachers.length;
+      }
+
+      function openUserModal(type, record) {
+        const isStudent = type === "student" || type === "students";
+        const normalizedType = isStudent ? "student" : "teacher";
+        userForm.reset();
+        userType.value = normalizedType;
+        userEditId.value = record ? record.id : "";
+        userNoLabel.textContent = isStudent ? "Öğrenci No" : "Sicil No";
+        userUnitLabel.textContent = isStudent ? "Fakülte / Bölüm" : "Birim / Bölüm";
+        userTitleGroup.hidden = isStudent;
+        userTitle.disabled = isStudent;
+        userClassGroup.hidden = !isStudent;
+        userUnitGroup.style.gridColumn = isStudent ? "1 / -1" : "";
+        userStatusGroup.style.gridColumn = isStudent ? "" : "1 / -1";
+        userModalTitle.textContent = (record ? "Kaydı Düzenle" : "Yeni Kayıt Ekle") + " · " + (isStudent ? "Öğrenci" : "Öğretim Elemanı");
+        userModalSub.textContent = isStudent
+          ? "Öğrenci numarası, birim ve giriş şifresini belirleyin"
+          : "Sicil numarası, unvan, birim ve giriş şifresini belirleyin";
+        userPassword.value = "";
+        userPasswordRepeat.value = "";
+        userPasswordHint.textContent = record
+          ? "Boş bırakırsanız mevcut giriş şifresi korunur."
+          : "Yeni kayıt için zorunludur. En az 4 karakter.";
+
+        if (record) {
+          userNo.value = record.no;
+          userName.value = record.name;
+          userUnit.value = record.unit;
+          userStatus.value = record.status;
+          if (isStudent) {
+            userClass.value = record.classLevel || "1. Sınıf";
+          } else {
+            userTitle.value = record.title || "Prof. Dr.";
+          }
+        }
+
+        openModal(userModal);
+      }
+
+      userTabStudents.addEventListener("click", () => {
+        usersTab = "students";
+        userSearchInput.value = "";
+        renderUsers();
+      });
+
+      userTabTeachers.addEventListener("click", () => {
+        usersTab = "teachers";
+        userSearchInput.value = "";
+        renderUsers();
+      });
+
+      userSearchInput.addEventListener("input", renderUsers);
+      btnAddUser.addEventListener("click", () => openUserModal(usersTab, null));
+
+      btnGeneratePassword.addEventListener("click", () => {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+        let generated = "";
+        for (let i = 0; i < 10; i += 1) {
+          generated += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        userPassword.value = generated;
+        userPasswordRepeat.value = generated;
+        userPassword.type = "text";
+        window.setTimeout(() => { userPassword.type = "password"; }, 4000);
+      });
+
+      userForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const type = userType.value;
+        const isStudent = type === "student";
+        const list = isStudent ? students : teachers;
+        const editId = userEditId.value;
+        const no = userNo.value.trim();
+        const name = userName.value.trim();
+        const unit = userUnit.value.trim();
+        const statusValue = userStatus.value;
+        const newPassword = userPassword.value;
+        const passwordRepeat = userPasswordRepeat.value;
+        const existingRecord = editId ? findUserRecord(type, editId) : null;
+
+        if (!no || !name || !unit) {
+          showToast("Lütfen zorunlu alanları doldurun.");
+          return;
+        }
+
+        if ((!editId || newPassword) && newPassword.length < 4) {
+          showToast("Giriş şifresi en az 4 karakter olmalıdır.");
+          userPassword.focus();
+          return;
+        }
+
+        if (newPassword && newPassword !== passwordRepeat) {
+          showToast("Şifre tekrarı eşleşmiyor.");
+          userPasswordRepeat.focus();
+          return;
+        }
+
+        const isDuplicate = list.some((record) => {
+          return record.no.toLowerCase() === no.toLowerCase() && String(record.id) !== String(editId);
+        });
+
+        if (isDuplicate) {
+          showToast("Bu numara ile kayıtlı bir kullanıcı zaten var.");
+          userNo.focus();
+          return;
+        }
+
+        const record = {
+          id: editId || (isStudent ? "s-" : "t-") + Date.now(),
+          no,
+          name,
+          unit,
+          passwordHash: newPassword ? hashPassword(newPassword) : (existingRecord && existingRecord.passwordHash) || DEMO_PASSWORD_HASH,
+          status: statusValue
+        };
+
+        if (isStudent) {
+          record.classLevel = userClass.value;
+        } else {
+          record.title = userTitle.value;
+        }
+
+        if (editId) {
+          const index = list.findIndex((item) => String(item.id) === String(editId));
+          if (index >= 0) list[index] = record;
+          else list.push(record);
+        } else {
+          list.push(record);
+        }
+
+        writeJSON(isStudent ? STUDENT_KEY : TEACHER_KEY, list);
+        renderUsers();
+        closeModal(userModal);
+        showToast((isStudent ? "Öğrenci" : "Öğretim elemanı") + " kaydı " + (editId ? "güncellendi." : "eklendi."));
+      });
+
+      userManagerSection.addEventListener("click", (event) => {
+        const editButton = event.target.closest(".user-edit");
+        if (editButton) {
+          const record = findUserRecord(editButton.dataset.type, editButton.dataset.id);
+          if (record) openUserModal(editButton.dataset.type, record);
+          return;
+        }
+
+        const deleteButton = event.target.closest(".user-delete");
+        if (deleteButton) {
+          const type = deleteButton.dataset.type;
+          const record = findUserRecord(type, deleteButton.dataset.id);
+          if (!record) return;
+
+          askConfirm(
+            (type === "student" ? "Öğrenci" : "Öğretim elemanı") + " kaydını silmek istediğinize emin misiniz? " + record.name,
+            () => {
+              if (type === "student") {
+                students = students.filter((item) => String(item.id) !== String(record.id));
+                writeJSON(STUDENT_KEY, students);
+              } else {
+                teachers = teachers.filter((item) => String(item.id) !== String(record.id));
+                writeJSON(TEACHER_KEY, teachers);
+              }
+              renderUsers();
+              showToast("Kullanıcı kaydı silindi.");
+            }
+          );
+        }
+      });
+
+      // Ağ ve güvenlik
+      const SECURITY_KEY = "ktu_admin_security_updated_v1";
+      const ADMIN_PASSWORD_KEY = "ktu_admin_password_v1";
+      const adminPasswordState = byId("adminPasswordState");
+
+      function renderSecurityState() {
+        let lastUpdate = null;
+        try {
+          lastUpdate = window.localStorage.getItem(SECURITY_KEY);
+        } catch (error) {
+          lastUpdate = null;
+        }
+        byId("securityLastUpdate").textContent = "Son politika güncellemesi: " + (lastUpdate || "24 Kasım 2026 · 12:30");
+      }
+
+      function renderAdminPasswordState() {
+        const stored = readJSON(ADMIN_PASSWORD_KEY, null);
+        const isCustom = Boolean(stored);
+        adminPasswordState.classList.toggle("is-saved", isCustom);
+        adminPasswordState.textContent = isCustom
+          ? "Giriş kullanıcı adı: admin · Özel yönetici şifresi etkin."
+          : "Giriş kullanıcı adı: admin · Varsayılan şifre etkin.";
+      }
+
+      byId("btnAdminPasswordSave").addEventListener("click", () => {
+        const nextPassword = byId("adminPasswordNew").value;
+        const repeatPassword = byId("adminPasswordRepeat").value;
+
+        if (nextPassword.length < 4) {
+          showToast("Yönetici şifresi en az 4 karakter olmalıdır.");
+          return;
+        }
+        if (nextPassword !== repeatPassword) {
+          showToast("Şifre tekrarı eşleşmiyor.");
+          return;
+        }
+
+        writeJSON(ADMIN_PASSWORD_KEY, hashPassword(nextPassword));
+        byId("adminPasswordNew").value = "";
+        byId("adminPasswordRepeat").value = "";
+        renderAdminPasswordState();
+        showToast("Yönetici giriş şifresi güncellendi.");
+      });
+
+      byId("btnSecurityUpdate").addEventListener("click", () => {
+        const timestamp = formatNow();
+        try {
+          window.localStorage.setItem(SECURITY_KEY, timestamp);
+        } catch (error) {
+          /* yoksay */
+        }
+        renderSecurityState();
+        showToast("Güvenlik politikaları güncellendi ve kampüs düğümlerine dağıtıldı.");
+      });
+
+      byId("btnSecurityReport").addEventListener("click", () => {
+        const table = byId("securityTable");
+        const rows = Array.from(table.querySelectorAll("tr")).map((row) => {
+          return Array.from(row.cells).map((cell) => cell.textContent.trim().replace(/\s+/g, " "));
+        });
+        downloadCSV("KTU_Ag_Guvenlik_Raporu.csv", rows);
+        showToast("Ağ ve güvenlik raporu CSV olarak indirildi.");
+      });
+
+      // Sistem günlükleri
+      function levelChip(level) {
+        if (level === "Uyarı") {
+          return '<span class="status-chip" style="background:var(--warning-bg);color:var(--warning);border-color:#fde68a;">' + escapeHtml(level) + "</span>";
+        }
+        return '<span class="status-chip">' + escapeHtml(level) + "</span>";
+      }
+
+      function renderLogs() {
+        const logsTableBody = byId("logsTableBody");
+        logsTableBody.innerHTML = adminLogs.map((log) => {
+          return "<tr>" +
+            '<td style="font-family:var(--mono);white-space:nowrap;">' + escapeHtml(log.time) + "</td>" +
+            '<td style="font-family:var(--mono);white-space:nowrap;">' + escapeHtml(log.ip) + "</td>" +
+            "<td>" + escapeHtml(log.service) + "</td>" +
+            "<td>" + escapeHtml(log.event) + "</td>" +
+            "<td>" + levelChip(log.level) + "</td>" +
+          "</tr>";
+        }).join("");
+      }
+
+      byId("btnLogsReport").addEventListener("click", () => {
+        const table = byId("logsTable");
+        const rows = Array.from(table.querySelectorAll("tr")).map((row) => {
+          return Array.from(row.cells).map((cell) => cell.textContent.trim().replace(/\s+/g, " "));
+        });
+        downloadCSV("KTU_Sistem_Denetim_Raporu.csv", rows);
+        showToast("Son 24 saatlik sistem denetim raporu CSV olarak indirildi.");
+      });
+
+      renderUsers();
+      renderSecurityState();
+      renderAdminPasswordState();
+      renderLogs();
+      showView("posts");
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

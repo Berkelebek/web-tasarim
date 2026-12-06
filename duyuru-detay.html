@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00243f">
+  <title>Duyuru & Etkinlik Detayı | Karadeniz Teknik Üniversitesi</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ktu-navy: #00243f;
+      --ktu-navy-deep: #00182c;
+      --ktu-blue: #005a9c;
+      --ktu-blue-hover: #00477d;
+      --ktu-blue-light: #e6f0fa;
+      --ktu-accent: #1b71ac;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --paper: #ffffff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-800);
+      background-color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    ul { list-style: none; }
+
+    /* Top Gov / University Bar */
+    .gov-bar {
+      background: var(--ktu-navy-deep);
+      color: #94a3b8;
+      font-size: 11.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 0;
+    }
+    .gov-bar__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .gov-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gov-bar__left span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gov-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .gov-bar__right a {
+      color: #cbd5e1;
+      transition: color .15s;
+    }
+    .gov-bar__right a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Site Header (assets/css/site-header.css) */
+
+    /* Breadcrumbs Bar */
+    .breadcrumb-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 0;
+    }
+    .breadcrumb-bar__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+    .breadcrumbs a {
+      color: var(--slate-600);
+      transition: color .15s;
+    }
+    .breadcrumbs a:hover {
+      color: var(--ktu-blue);
+      text-decoration: underline;
+    }
+    .breadcrumbs span.sep {
+      color: var(--slate-400);
+      font-size: 11px;
+    }
+    .breadcrumbs span.current {
+      color: var(--slate-900);
+      font-weight: 600;
+      max-width: 320px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .quick-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ktu-blue);
+      transition: color .15s;
+    }
+    .quick-back:hover {
+      color: var(--ktu-navy);
+      text-decoration: underline;
+    }
+
+    /* Main Container Layout */
+    .detail-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Main Article Box */
+    .article-card {
+      background: var(--paper);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 24, 44, 0.04);
+      overflow: hidden;
+    }
+
+    .article-header {
+      padding: 32px 36px 24px;
+      border-bottom: 1px solid var(--slate-200);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    }
+
+    /* Official Metadata row */
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .badge-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .cat--ogrenci { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .cat--akademik { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .cat--personel { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .cat--etkinlik { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .cat--sistem { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .ebys-badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      padding: 3px 10px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ebys-badge svg {
+      color: var(--ktu-blue);
+    }
+    .e-sign-badge {
+      font-size: 11px;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .article-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      line-height: 1.3;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .article-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .info-item__label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .info-item__val {
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+
+    /* Article Body */
+    .article-body {
+      padding: 36px;
+    }
+    .spot-box {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--slate-700);
+      line-height: 1.65;
+      background: rgba(0, 90, 156, 0.04);
+      border-left: 4px solid var(--ktu-blue);
+      border-radius: 0 6px 6px 0;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+    .prose {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--slate-700);
+    }
+    .prose p {
+      margin-bottom: 18px;
+    }
+    .prose h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      margin: 32px 0 14px;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 8px;
+    }
+    .prose ul, .prose ol {
+      margin: 14px 0 20px 24px;
+      display: grid;
+      gap: 8px;
+    }
+    .prose ul { list-style-type: disc; }
+    .prose ol { list-style-type: decimal; }
+    .prose li {
+      padding-left: 4px;
+    }
+
+    /* Event Info Box */
+    .event-details-card {
+      margin: 28px 0;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .event-details-card h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .event-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .event-info-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0eeff;
+    }
+    .event-info-table tr:last-child td {
+      border-bottom: none;
+    }
+    .event-info-table td:first-child {
+      font-weight: 700;
+      color: var(--slate-600);
+      width: 130px;
+    }
+    .event-info-table td:last-child {
+      color: var(--slate-900);
+      font-weight: 500;
+    }
+
+    /* Attachments Box */
+    .attachments-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--slate-200);
+    }
+    .attachments-section h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-800);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .attachment-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      transition: all .15s ease;
+    }
+    .attachment-card:hover {
+      background: #ffffff;
+      border-color: var(--ktu-blue);
+      box-shadow: 0 2px 8px rgba(0, 90, 156, 0.08);
+    }
+    .attachment-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .attachment-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .attachment-meta {
+      min-width: 0;
+    }
+    .attachment-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .attachment-size {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--paper);
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ktu-blue);
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+    .btn-download:hover {
+      background: var(--ktu-blue);
+      color: #ffffff;
+      border-color: var(--ktu-blue);
+    }
+
+    /* Actions Bar */
+    .article-actions {
+      padding: 20px 36px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--paper);
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      transition: all .15s;
+    }
+    .btn-act:hover {
+      background: var(--slate-100);
+      color: var(--ktu-navy);
+      border-color: var(--slate-400);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .side-card {
+      background: var(--paper);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+    .side-card__header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .side-card__title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .side-card__body {
+      padding: 16px 20px;
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .recent-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--slate-100);
+      transition: background-color .15s;
+    }
+    .recent-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .recent-item:first-child {
+      padding-top: 0;
+    }
+    .recent-item a {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .recent-item__meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .recent-item__title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-800);
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .recent-item a:hover .recent-item__title {
+      color: var(--ktu-blue);
+    }
+    .recent-item.is-current {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .recent-item.is-current .recent-item__title {
+      color: var(--ktu-blue);
+      font-weight: 700;
+    }
+
+    .contact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .contact-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .contact-table tr:last-child td {
+      border-bottom: none;
+    }
+    .contact-table td:first-child {
+      color: var(--slate-500);
+      font-weight: 600;
+      width: 80px;
+    }
+    .contact-table td:last-child {
+      color: var(--slate-800);
+      font-weight: 500;
+    }
+
+    /* Portal Quick Access Box */
+    .portal-box {
+      background: linear-gradient(135deg, var(--ktu-navy) 0%, var(--ktu-blue) 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 36, 63, 0.15);
+    }
+    .portal-box h4 {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .portal-box p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .portal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .portal-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      transition: all .15s;
+    }
+    .portal-link-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all .25s ease;
+      z-index: 9999;
+      max-width: 90vw;
+    }
+    .toast-msg.is-active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-msg svg {
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    /* Institutional Footer */
+    .site-footer {
+      background: var(--ktu-navy-deep);
+      color: #94a3b8;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: auto;
+    }
+    .site-footer__main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 20px 32px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 36px;
+    }
+    .footer-col h5 {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col p {
+      line-height: 1.6;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      font-size: 12.5px;
+      transition: color .15s;
+    }
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+    .site-footer__bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    /* ==============================================================
+       RESPONSIVE MEDIA QUERIES (FULL MOBILE COMPATIBILITY)
+       ============================================================== */
+    @media (max-width: 1060px) {
+      .nav-desktop {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+      .detail-container {
+        grid-template-columns: 1fr;
+      }
+      .site-footer__main {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gov-bar__right {
+        display: none;
+      }
+      .brand img {
+        height: 38px;
+      }
+      .brand__title {
+        font-size: 15px;
+      }
+      .brand__sub {
+        font-size: 10px;
+      }
+      .article-header {
+        padding: 24px 20px 18px;
+      }
+      .article-title {
+        font-size: 23px;
+      }
+      .article-body {
+        padding: 24px 20px;
+      }
+      .spot-box {
+        font-size: 14.5px;
+        padding: 14px 16px;
+      }
+      .article-actions {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-act {
+        flex: 1;
+        justify-content: center;
+      }
+      .site-footer__main {
+        grid-template-columns: 1fr;
+        padding: 36px 20px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .detail-container {
+        padding: 0 14px;
+        margin-top: 18px;
+        margin-bottom: 40px;
+      }
+      .brand__divider {
+        display: none;
+      }
+      .brand__sub {
+        display: none;
+      }
+      .article-header {
+        padding: 20px 16px 16px;
+      }
+      .article-title {
+        font-size: 20px;
+      }
+      .article-info-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .article-body {
+        padding: 20px 16px;
+      }
+      .attachment-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .btn-download {
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-portal span.btn-text {
+        display: none;
+      }
+      .breadcrumbs span.current {
+        max-width: 180px;
+      }
+    }
+
+    @media print {
+      .topbar, .mobile-menu, .site-header, .breadcrumb-bar, .sidebar, .article-actions, .site-footer, .toast-msg {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .detail-container {
+        grid-template-columns: 1fr !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .article-card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .article-header, .article-body {
+        padding: 0 !important;
+      }
+      .spot-box {
+        border-left: 2px solid #000000;
+        background: #f8f8f8 !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/site-header.css">
+</head>
+<body>
+
+  <!-- Kurumsal Üst Bilgi Çubuğu -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <nav class="topbar__links" aria-label="Kurumsal bağlantılar">
+        <a href="https://www.ktu.edu.tr/arastirmauniversitesi" target="_blank" rel="noopener noreferrer">Araştırma
+          Üniversitesi</a>
+        <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer">Kütüphane</a>
+        <a href="https://uek.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UZEM</a>
+        <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer">Akademik
+          Takvim</a>
+      </nav>
+      <nav class="topbar__actions" aria-label="Dil ve hesap bağlantıları">
+        <a href="https://www.ktu.edu.tr/en" lang="en" hreflang="en">EN</a>
+        <a href="giris.html">Bilgi Sistemi</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+
+      <div class="site-header__navigation">
+        <nav class="primary-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html#universite">Üniversite</a></li>
+            <li><a href="index.html#akademik">Akademik</a></li>
+            <li><a href="index.html#kampus">Kampüs</a></li>
+            <li><a href="index.html#duyurular" class="is-active" aria-current="location">Duyurular</a></li>
+            <li><a href="index.html#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a class="header-login" href="giris.html">Bilgi Sistemi</a>
+          <a class="btn btn--primary btn--sm header-apply" href="index.html#basvuru">Başvuru</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            aria-label="Menüyü aç">
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle"
+    aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="mobile-menu__brand" href="index.html" data-menu-link
+        aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Menüyü kapat">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="mobile-menu__body">
+      <h2 class="sr-only" id="mobileMenuTitle">Site menüsü</h2>
+      <p class="eyebrow">Menü</p>
+      <nav aria-label="Mobil ana menü">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#universite" data-menu-link><span aria-hidden="true">01</span>Üniversite</a></li>
+          <li><a href="index.html#akademik" data-menu-link><span aria-hidden="true">02</span>Akademik</a></li>
+          <li><a href="index.html#kampus" data-menu-link><span aria-hidden="true">03</span>Kampüs</a></li>
+          <li><a href="index.html#duyurular" data-menu-link><span aria-hidden="true">04</span>Duyurular</a></li>
+          <li><a href="index.html#iletisim" data-menu-link><span aria-hidden="true">05</span>İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__actions">
+        <a class="btn btn--primary btn--block" href="index.html#basvuru" data-menu-link>Başvuru</a>
+        <a class="btn btn--outline btn--block" href="giris.html">Bilgi Sistemi Girişi</a>
+      </div>
+
+      <div class="mobile-menu__contact">
+        <p><a href="tel:+904623773000">+90 462 377 30 00</a></p>
+        <p><a href="mailto:kik@ktu.edu.tr">kik@ktu.edu.tr</a></p>
+        <p>Kanuni Kampüsü, 61080 Ortahisar / Trabzon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs & Quick Back -->
+  <section class="breadcrumb-bar" aria-label="Sayfa Konumu">
+    <div class="breadcrumb-bar__inner">
+      <nav class="breadcrumbs">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="sep">/</span>
+        <a href="index.html#duyurular">Duyurular & Etkinlikler</a>
+        <span class="sep">/</span>
+        <span id="breadcrumbCategory" class="badge-cat cat--ogrenci" style="font-size:10px;padding:2px 6px;">Duyuru</span>
+        <span class="sep">/</span>
+        <span class="current" id="breadcrumbTitle">Detay Görüntüleniyor</span>
+      </nav>
+
+      <a href="index.html#duyurular" class="quick-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Duyurular Listesine Dön
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <main class="detail-container">
+
+    <!-- Left Column: Article Detail -->
+    <article class="article-card" id="articleMain">
+      
+      <!-- Article Header -->
+      <header class="article-header">
+        <div class="meta-pills">
+          <span class="badge-cat cat--ogrenci" id="postCategoryBadge">Öğrenci</span>
+          <span class="ebys-badge" id="postEbysBadge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            EBYS: <strong id="postEbysCode">E-61080-2026/812</strong>
+          </span>
+          <span class="e-sign-badge" title="5070 Sayılı Elektronik İmza Kanunu kapsamında onaylıdır">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            E-İmzalı Resmi Belge
+          </span>
+        </div>
+
+        <h1 class="article-title" id="postTitle">Siber Vatan Programı 2027 Başvuruları Başladı</h1>
+
+        <div class="article-info-grid">
+          <div class="info-item">
+            <span class="info-item__label">Yayın Tarihi</span>
+            <span class="info-item__val" id="postDate">26 Ekim 2026</span>
+          </div>
+          <div class="info-item">
+            <span class="info-item__label">İlgili Birim / Daire</span>
+            <span class="info-item__val" id="postDepartment">Öğrenci İşleri & BİDB</span>
+          </div>
+          <div class="info-item">
+            <span class="info-item__label">Hedef Kitle</span>
+            <span class="info-item__val" id="postTarget">Tüm Üniversite / Öğrenciler</span>
+          </div>
+          <div class="info-item">
+            <span class="info-item__label">Doküman Durumu</span>
+            <span class="info-item__val" style="color:var(--success);display:flex;align-items:center;gap:4px;">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);"></span>
+              Yürürlükte / Aktif
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Article Body -->
+      <div class="article-body">
+        
+        <!-- Spot / Lead -->
+        <div class="spot-box" id="postSummary">
+          Siber güvenlik alanında uzmanlaşmak isteyen öğrenciler için başvuru süreci devam ediyor. Teknik eğitimler, laboratuvar çalışmaları ve staj imkanları sunulacaktır.
+        </div>
+
+        <!-- Event Details (Optional if event) -->
+        <div class="event-details-card" id="eventBox" style="display:none;">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Etkinlik Bilgileri ve Katılım Takvimi
+          </h4>
+          <table class="event-info-table">
+            <tr>
+              <td>Etkinlik Tarihi:</td>
+              <td id="eventDateTxt">-</td>
+            </tr>
+            <tr>
+              <td>Saat / Süre:</td>
+              <td id="eventTimeTxt">-</td>
+            </tr>
+            <tr>
+              <td>Etkinlik Yeri:</td>
+              <td id="eventLocationTxt">-</td>
+            </tr>
+            <tr>
+              <td>Katılım Şekli:</td>
+              <td id="eventModeTxt">Ücretsiz & Açık Katılım (Öğrenci / Akademik / Mezun)</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Rich Prose Content -->
+        <div class="prose" id="postContent">
+          <p>
+            Karadeniz Teknik Üniversitesi, Sanayi ve Teknoloji Bakanlığı ile Kalkınma Ajansları Genel Müdürlüğü koordinasyonunda yürütülen <strong>Siber Vatan Programı 2027</strong> dönemi öğrenci alım takvimi resmen başlatılmıştır.
+          </p>
+          <p>
+            Ülkemizin siber güvenlik uzmanı ihtiyacının karşılanması, üniversite öğrencilerimizin siber savunma teknolojileri konusunda yetkinlik kazanması ve yerli ekosisteme kazandırılması amacıyla düzenlenen program; teorik eğitimler, uygulamalı sızma testleri, tersine mühendislik ve zararlı yazılım analizi atölyelerini içermektedir.
+          </p>
+
+          <h3>Başvuru Koşulları ve Değerlendirme Esasları</h3>
+          <ul>
+            <li>Karadeniz Teknik Üniversitesi'nde örgün lisans veya ön lisans programlarına kayıtlı olmak (Öncelikli bölümler: Bilgisayar Mühendisliği, Elektrik-Elektronik Mühendisliği, Yazılım Mühendisliği, Yönetim Bilişim Sistemleri, Matematik ve ilgili teknik programlar).</li>
+            <li>Genel Not Ortalaması (GNO) asgari 2.50 / 4.00 seviyesinde olmak.</li>
+            <li>Temel düzeyde algoritma, Linux işletim sistemi ve ağ (TCP/IP) bilgisine sahip olmak.</li>
+            <li>Çevrim içi ön eleme sınavı ve teknik mülakat aşamalarında başarılı olmak.</li>
+          </ul>
+
+          <h3>Eğitim Süreci ve Kazanımlar</h3>
+          <p>
+            Programı başarıyla tamamlayan kursiyerlere Savunma Sanayii Başkanlığı ve Kalkınma Ajansı onaylı <em>"Siber Vatan Yetkinlik Sertifikası"</em> verilecek olup; başarılı öğrencilere siber güvenlik kümelenmesi üyesi kurumlarda staj ve istihdam önceliği sağlanacaktır.
+          </p>
+          <p>
+            Adaylar başvurularını Öğrenci Bilgi Sistemi (ÖBS) entegrasyonu üzerinden veya resmi Siber Vatan başvuru portalından T.C. Kimlik Numarası ile gerçekleştirebilirler.
+          </p>
+        </div>
+
+        <!-- Attachments Section -->
+        <div class="attachments-section" id="attachmentsBox">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            Resmi Ek Belgeler ve Kılavuzlar
+          </h4>
+
+          <div class="attachment-card">
+            <div class="attachment-left">
+              <div class="attachment-icon">PDF</div>
+              <div class="attachment-meta">
+                <div class="attachment-name" id="attachmentName1">KTU_Siber_Vatan_2027_Basvuru_Kilavuzu.pdf</div>
+                <div class="attachment-size">Boyut: 1.84 MB · Yayımlanma: 26.10.2026 · SHA-256 Doğrulandı</div>
+              </div>
+            </div>
+            <button type="button" class="btn-download" onclick="downloadAttachment('KTU_Siber_Vatan_2027_Basvuru_Kilavuzu.pdf')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              İndir (PDF)
+            </button>
+          </div>
+
+          <div class="attachment-card">
+            <div class="attachment-left">
+              <div class="attachment-icon">PDF</div>
+              <div class="attachment-meta">
+                <div class="attachment-name" id="attachmentName2">Siber_Vatan_Protokol_ve_Mufredat_Cizelgesi.pdf</div>
+                <div class="attachment-size">Boyut: 920 KB · Yayımlanma: 26.10.2026 · E-İmzalı Belge</div>
+              </div>
+            </div>
+            <button type="button" class="btn-download" onclick="downloadAttachment('Siber_Vatan_Protokol_ve_Mufredat_Cizelgesi.pdf')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              İndir (PDF)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons Footer -->
+      <footer class="article-actions">
+        <div class="action-group">
+          <button type="button" class="btn-act" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Yazdır / PDF
+          </button>
+          <button type="button" class="btn-act" onclick="copyPageLink()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Bağlantıyı Kopyala
+          </button>
+        </div>
+
+        <div class="action-group">
+          <a href="index.html#duyurular" class="btn-act">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Listeye Dön
+          </a>
+          <a href="giris.html" class="btn-act" style="background:var(--ktu-blue);color:#ffffff;border-color:var(--ktu-blue);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Portala Giriş Yap
+          </a>
+        </div>
+      </footer>
+
+    </article>
+
+    <!-- Right Column: Sidebar -->
+    <aside class="sidebar" aria-label="Ek Bilgiler ve Diğer Duyurular">
+      
+      <!-- Other Announcements Card -->
+      <section class="side-card">
+        <div class="side-card__header">
+          <h3 class="side-card__title">Diğer Duyuru & Etkinlikler</h3>
+          <span style="font-size:11px;color:var(--slate-500);font-weight:600;">KTÜ Güncel</span>
+        </div>
+        <div class="side-card__body">
+          <div class="recent-list" id="recentListContainer">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Unit Contact Card -->
+      <section class="side-card">
+        <div class="side-card__header">
+          <h3 class="side-card__title">İlgili Birim İletişim</h3>
+        </div>
+        <div class="side-card__body">
+          <table class="contact-table">
+            <tr>
+              <td>Santral:</td>
+              <td>+90 (462) 377 30 00</td>
+            </tr>
+            <tr>
+              <td>Dahili:</td>
+              <td id="sidebarPhoneExt">2140 / 2145</td>
+            </tr>
+            <tr>
+              <td>E-Posta:</td>
+              <td id="sidebarEmail">oidb@ktu.edu.tr</td>
+            </tr>
+            <tr>
+              <td>Konum:</td>
+              <td>Kanuni Kampüsü, Rektörlük Binası Zemin Kat, 61080 Trabzon</td>
+            </tr>
+            <tr>
+              <td>Çalışma:</td>
+              <td>Hafta İçi 08:00 – 17:00</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Portals Shortcut Box -->
+      <div class="portal-box">
+        <h4>Kurumsal Bilgi Sistemleri</h4>
+        <p>
+          Not takibi, ders kayıtları, EBYS evrak işleri ve teknik destek talepleriniz için ilgili portala geçiş yapabilirsiniz.
+        </p>
+        <div class="portal-links">
+          <a href="giris.html?rol=student" class="portal-link-btn">
+            <span>Öğrenci Bilgi Sistemi (ÖBS)</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="giris.html?rol=teacher" class="portal-link-btn">
+            <span>Akademik Bilgi Sistemi (ABS)</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="admin.html" class="portal-link-btn">
+            <span>Yönetici & BİDB Konsolu</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText">İşlem tamamlandı.</span>
+  </div>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__main">
+      <div class="footer-col">
+        <h5>Karadeniz Teknik Üniversitesi</h5>
+        <p>
+          Üniversite Mahallesi, Üniversite Caddesi No:108, 61080 Ortahisar / Trabzon<br>
+          Telefon: +90 (462) 377 30 00 · Faks: +90 (462) 325 31 85<br>
+          KEP: ktu@hs01.kep.tr · E-Posta: kurumsal@ktu.edu.tr
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Hızlı Bağlantılar</h5>
+        <div class="footer-links">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="index.html#duyurular">Tüm Duyurular</a>
+          <a href="index.html#akademik">Fakülteler ve Enstitüler</a>
+          <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer">Akademik Takvim ↗</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Portallar</h5>
+        <div class="footer-links">
+          <a href="giris.html?rol=student">Öğrenci Bilgi Sistemi (ÖBS)</a>
+          <a href="giris.html?rol=teacher">Akademik Bilgi Sistemi (ABS)</a>
+          <a href="admin.html">BİDB Yönetim Konsolu</a>
+          <a href="https://ebys.ktu.edu.tr" target="_blank" rel="noopener noreferrer">EBYS Evrak Doğrulama ↗</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>BİDB Bilgilendirme</h5>
+        <p>
+          Bu sayfa T.C. Karadeniz Teknik Üniversitesi Bilgi İşlem Daire Başkanlığı tarafından sunulmaktadır. Tüm hakları saklıdır © <span id="currentYear">2026</span>.
+        </p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      T.C. Karadeniz Teknik Üniversitesi Bilgi Güvenliği Yönetim Sistemi TS EN ISO/IEC 27001 standardına uygundur.
+    </div>
+  </footer>
+
+  <!-- Detail Rendering Logic -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Comprehensive static catalog matching index.html items
+      const catalog = {
+        "siber-vatan": {
+          id: "siber-vatan",
+          title: "Siber Vatan Programı 2027 Başvuruları Başladı",
+          category: "Öğrenci",
+          catClass: "cat--ogrenci",
+          ebys: "E-61080-2026/812",
+          date: "26 Ekim 2026",
+          department: "Öğrenci İşleri & Bilgi İşlem Daire Bşk.",
+          target: "Tüm Üniversite / Öğrenciler",
+          phoneExt: "2140 / 3120",
+          email: "oidb@ktu.edu.tr",
+          summary: "Siber güvenlik alanında uzmanlaşmak isteyen öğrenciler için başvuru süreci devam ediyor. Teknik eğitimler, laboratuvar çalışmaları ve staj imkanları sunulacaktır.",
+          content: `
+            <p>Karadeniz Teknik Üniversitesi, Sanayi ve Teknoloji Bakanlığı ile Kalkınma Ajansları Genel Müdürlüğü koordinasyonunda yürütülen <strong>Siber Vatan Programı 2027</strong> dönemi öğrenci alım takvimi resmen başlatılmıştır.</p>
+            <p>Ülkemizin siber güvenlik uzmanı ihtiyacının karşılanması, üniversite öğrencilerimizin siber savunma teknolojileri konusunda yetkinlik kazanması ve yerli ekosisteme kazandırılması amacıyla düzenlenen program; teorik eğitimler, uygulamalı sızma testleri, tersine mühendislik ve zararlı yazılım analizi atölyelerini içermektedir.</p>
+            <h3>Başvuru Koşulları ve Değerlendirme Esasları</h3>
+            <ul>
+              <li>Karadeniz Teknik Üniversitesi'nde örgün lisans veya ön lisans programlarına kayıtlı olmak (Öncelikli bölümler: Bilgisayar Mühendisliği, Elektrik-Elektronik Mühendisliği, Yazılım Mühendisliği, Yönetim Bilişim Sistemleri, Matematik ve ilgili teknik programlar).</li>
+              <li>Genel Not Ortalaması (GNO) asgari 2.50 / 4.00 seviyesinde olmak.</li>
+              <li>Temel düzeyde algoritma, Linux işletim sistemi ve ağ (TCP/IP) bilgisine sahip olmak.</li>
+              <li>Çevrim içi ön eleme sınavı ve teknik mülakat aşamalarında başarılı olmak.</li>
+            </ul>
+            <h3>Eğitim Süreci ve Kazanımlar</h3>
+            <p>Programı başarıyla tamamlayan kursiyerlere Savunma Sanayii Başkanlığı ve Kalkınma Ajansı onaylı <em>"Siber Vatan Yetkinlik Sertifikası"</em> verilecek olup; başarılı öğrencilere siber güvenlik kümelenmesi üyesi kurumlarda staj ve istihdam önceliği sağlanacaktır.</p>
+            <p>Adaylar başvurularını Öğrenci Bilgi Sistemi (ÖBS) entegrasyonu üzerinden veya resmi Siber Vatan başvuru portalından T.C. Kimlik Numarası ile gerçekleştirebilirler.</p>
+          `,
+          attachments: [
+            { name: "KTU_Siber_Vatan_2027_Basvuru_Kilavuzu.pdf", size: "1.84 MB" },
+            { name: "Siber_Vatan_Protokol_ve_Mufredat_Cizelgesi.pdf", size: "920 KB" }
+          ]
+        },
+
+        "dijital-universite": {
+          id: "dijital-universite",
+          title: "Dijital Üniversite Platformu Başvuruları Açıldı",
+          category: "Akademik",
+          catClass: "cat--akademik",
+          ebys: "E-61080-2026/815",
+          date: "26 Ekim 2026",
+          department: "Uzaktan Eğitim Uygulama ve Araştırma Merkezi (UZEM)",
+          target: "Akademisyenler ve Araştırmacılar",
+          phoneExt: "2540 / 2542",
+          email: "uzem@ktu.edu.tr",
+          summary: "Dijital eğitim içerikleri, açık ders materyalleri ve interaktif platform geliştirme süreçlerine katkı sunmak isteyen öğretim elemanları için proje çağrısı yayımlandı.",
+          content: `
+            <p>Yükseköğretimde dijital dönüşüm stratejisi doğrultusunda, üniversitemiz Uzaktan Eğitim Merkezi (UZEM) bünyesinde yürütülen <strong>Dijital Üniversite Platformu</strong> projesine yeni eğitim modülleri kazandırılması amacıyla proje çağrısı açılmıştır.</p>
+            <p>Öğretim üyelerimizin ve araştırmacılarımızın hazırlayacağı asenkron ders videoları, dijital simülasyonlar, etkileşimli laboratuvar kılavuzları ve e-öğrenme modülleri Rektörlük Bilimsel Araştırma Projeleri (BAP) altyapı fonu ile desteklenecektir.</p>
+            <h3>Destek Kapsamı ve Proje Kategorileri</h3>
+            <ul>
+              <li>Kategori A: Mikro Yeterlilik ve Sertifika Odaklı Çevrim İçi Ders İçeriği Üretimi.</li>
+              <li>Kategori B: Artırılmış Gerçeklik (AR) ve Sanal Gerçeklik (VR) Destekli Mühendislik Simülasyonları.</li>
+              <li>Kategori C: Açık Kaynak Kodlu Akademik Veri Kümeleri ve Dijital Kütüphane Entegrasyonu.</li>
+            </ul>
+            <p>Başvurular Akademik Bilgi Sistemi (ABS) üzerinden BAP proje modülü kullanılarak 15 Aralık 2026 mesai bitimine kadar çevrim içi olarak tamamlanmalıdır.</p>
+          `,
+          attachments: [
+            { name: "Dijital_Universite_BAP_Cagri_Metni_2026.pdf", size: "1.45 MB" },
+            { name: "Ders_Icerigi_Standartlari_Rehberi.pdf", size: "780 KB" }
+          ]
+        },
+
+        "muvafakat-sonuclari": {
+          id: "muvafakat-sonuclari",
+          title: "2026-II Dönemi Kurumlar Arası Muvafakat Sonuçları Açıklandı",
+          category: "Personel",
+          catClass: "cat--personel",
+          ebys: "E-61080-2026/820",
+          date: "28 Ekim 2026",
+          department: "Personel Daire Başkanlığı",
+          target: "İdari ve Akademik Personel",
+          phoneExt: "2200 / 2215",
+          email: "personel@ktu.edu.tr",
+          summary: "Personel Daire Başkanlığı tarafından 2026-II dönemi kurumlar arası nakil ve muvafakat taleplerine ilişkin değerlendirme komisyonu kararları duyurulmuştur.",
+          content: `
+            <p>2547 Sayılı Yükseköğretim Kanunu ve 657 Sayılı Devlet Memurları Kanunu'nun ilgili hükümleri uyarınca, 2026 yılı II. dönem kurumlar arası naklen geçiş ve muvafakat talepleri Üniversitemiz İnceleme Komisyonu tarafından değerlendirilerek sonuçlandırılmıştır.</p>
+            <p>Başvurusu olumlu değerlendirilen personelin ilişik kesme ve nakil yazışmaları, ilgili kamu kurumlarıyla EBYS üzerinden resmi olarak başlatılmıştır. Adaylar başvuru durumlarını personel e-Devlet kapısı ve KTÜ Personel Bilgi Sistemi üzerinden sorgulayabilirler.</p>
+            <h3>Tebligat ve Göreve Başlama Süreci</h3>
+            <ul>
+              <li>Muvafakat talebi uygun bulunan personelin, karşı kurum atama yazısının rektörlüğümüze intikal ettiği tarihi izleyen 15 gün içerisinde ayrılış işlemlerini tamamlaması gerekmektedir.</li>
+              <li>Komisyon kararına itirazlar, işbu ilanın tebliğ tarihinden itibaren 5 iş günü içerisinde Personel Daire Başkanlığı evrak kaydına dilekçe ile yapılabilir.</li>
+            </ul>
+          `,
+          attachments: [
+            { name: "2026_II_Donemi_Muvafakat_Komisyon_Karari.pdf", size: "620 KB" }
+          ]
+        },
+
+        "sozlesmeli-personel": {
+          id: "sozlesmeli-personel",
+          title: "4/B Sözleşmeli Personel Alımı Yedek Aday Duyurusu",
+          category: "Personel",
+          catClass: "cat--personel",
+          ebys: "E-61080-2026/824",
+          date: "28 Ekim 2026",
+          department: "Personel Daire Başkanlığı",
+          target: "Kamuoyu ve Adaylar",
+          phoneExt: "2210 / 2212",
+          email: "personel@ktu.edu.tr",
+          summary: "Üniversitemiz Farabi Hastanesi ve bağlı birimlerinde istihdam edilmek üzere açılan sözleşmeli personel alımında asıl adaylardan feragat edenlerin yerine yedek aday çağrısı yapılmıştır.",
+          content: `
+            <p>06/06/1978 tarihli ve 7/15754 sayılı Bakanlar Kurulu Kararı ile yürürlüğe konulan Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar çerçevesinde ilan edilen sözleşmeli pozisyonlara atanmaya hak kazanan asıl adaylardan süresi içinde başvuru yapmayan veya feragat eden adayların yerine yedek listeden sırası gelen adaylar belirlenmiştir.</p>
+            <p>Sırası gelen yedek adayların aşağıda belirtilen belgeleri <strong>08 Kasım 2026</strong> mesai bitimine kadar Personel Daire Başkanlığı Atama Şube Müdürlüğüne şahsen teslim etmeleri gerekmektedir. Posta yoluyla yapılacak başvurular kabul edilmeyecektir.</p>
+            <h3>İstenen Belgeler</h3>
+            <ul>
+              <li>Diploma veya mezuniyet belgesinin e-Devlet barkodlu çıktısı veya noter onaylı sureti.</li>
+              <li>KPSS Sonuç Belgesi (doğrulama kodlu).</li>
+              <li>Tam teşekküllü devlet hastanesinden alınmış Sağlık Kurulu Raporu.</li>
+              <li>Adli Sicil Kaydı belgesi (e-Devlet üzerinden son 15 gün içinde alınmış).</li>
+              <li>6 adet biyometrik vesikalık fotoğraf.</li>
+            </ul>
+          `,
+          attachments: [
+            { name: "4B_Sozlesmeli_Personel_Yedek_Aday_Listesi_ve_Evraklar.pdf", size: "1.12 MB" }
+          ]
+        },
+
+        "kariyer-gunleri": {
+          id: "kariyer-gunleri",
+          title: "Kariyer Günleri 2026: Sektör Temsilcileri Kampüste",
+          category: "Etkinlik",
+          catClass: "cat--etkinlik",
+          ebys: "E-61080-2026/750",
+          date: "02 Aralık 2026",
+          department: "Kariyer Geliştirme Uygulama ve Araştırma Merkezi (KM)",
+          target: "Tüm Öğrenciler ve Mezunlar",
+          phoneExt: "3200 / 3204",
+          email: "kariyermerkezi@ktu.edu.tr",
+          summary: "40'tan fazla ulusal ve uluslararası savunma sanayii, yazılım, finans ve enerji firması staj ve istihdam mülakatları için KTÜ öğrencileriyle bir araya geliyor.",
+          isEvent: true,
+          eventDate: "02 - 04 Aralık 2026",
+          eventTime: "09:30 – 17:00",
+          eventLocation: "Prof. Dr. Osman Turan Kongre ve Kültür Merkezi",
+          eventMode: "Tüm fakülte öğrencilerine açık ve ücretsiz katılım",
+          content: `
+            <p>Karadeniz Teknik Üniversitesi Kariyer Merkezi koordinasyonunda düzenlenen geleneksel <strong>Kariyer Günleri 2026</strong>, 2-4 Aralık tarihleri arasında Prof. Dr. Osman Turan Kongre ve Kültür Merkezi'nde gerçekleştirilecektir.</p>
+            <p>Etkinlik süresince ASELSAN, HAVELSAN, TUSAŞ, ROKETSAN, Türk Hava Yolları, Turkcell ve bölgemizin önde gelen teknoloji şirketleri stant açacak; insan kaynakları yöneticileri öğrencilerimizle birebir mülakat, CV inceleme ve staj görüşmeleri yapacaktır.</p>
+            <h3>Etkinlik Programı ve Paneller</h3>
+            <ul>
+              <li><strong>02 Aralık Çarşamba (10:00):</strong> Açılış Töreni ve 'Milli Teknoloji Hamlesinde Genç Mühendislerin Rolü' Paneli.</li>
+              <li><strong>02 Aralık Çarşamba (14:00):</strong> Küresel Yazılım Şirketlerinde Kariyer Yolculuğu ve Tersine Beyin Göçü.</li>
+              <li><strong>03 Aralık Perşembe (11:00):</strong> Yapay Zeka Çağında İşe Alım Dinamikleri ve Birebir CV Simülasyonu.</li>
+              <li><strong>04 Aralık Cuma (15:00):</strong> Start-up Ekosistemi ve Yatırımcı Görüşmeleri (KTÜ Teknokent Destekli).</li>
+            </ul>
+            <p>Katılım sağlayan öğrencilerimize etkinlik katılım belgesi verilecek olup fuar alanında staj başvuru noktaları kurulacaktır.</p>
+          `,
+          attachments: [
+            { name: "Kariyer_Gunleri_2026_Etkinlik_Kitapcigi_ve_Program.pdf", size: "2.35 MB" },
+            { name: "Katilimci_Firma_Listesi_ve_Stant_Krokisi.pdf", size: "860 KB" }
+          ]
+        },
+
+        "devlet-konservatuvari": {
+          id: "devlet-konservatuvari",
+          title: "Devlet Konservatuvarı 2026 Geleneksel Kış Konseri",
+          category: "Etkinlik",
+          catClass: "cat--etkinlik",
+          ebys: "E-61080-2026/762",
+          date: "10 Aralık 2026",
+          department: "Devlet Konservatuvarı Müdürlüğü",
+          target: "Tüm Üniversite ve Trabzon Halkı",
+          phoneExt: "1800 / 1805",
+          email: "konservatuvar@ktu.edu.tr",
+          summary: "Öğrenci ve akademisyenlerden oluşan Devlet Konservatuvarı Türk Halk Müziği ve Senfoni Orkestrası sezon kapanış konseriyle sahne alıyor.",
+          isEvent: true,
+          eventDate: "10 Aralık 2026 Perşembe",
+          eventTime: "19:30 (Kapı Açılışı: 19:00)",
+          eventLocation: "Atatürk Kültür Merkezi (AKM) Hasan Saka Salonu",
+          eventMode: "Halka açık ve ücretsizdir (Giriş serbesttir)",
+          content: `
+            <p>Karadeniz Teknik Üniversitesi Devlet Konservatuvarı tarafından her yıl geleneksel olarak düzenlenen <strong>Kış Konseri</strong>, 10 Aralık 2026 Perşembe akşamı saat 19:30'da AKM Hasan Saka Salonu'nda müzikseverlerle buluşacaktır.</p>
+            <p>Konserde Konservatuvarımız Öğretim Elemanları Oda Müziği Topluluğu ve Gençlik Senfoni Orkestrası, Karadeniz ezgilerinin yanı sıra dünya klasiklerinden seçkin eserleri icra edecektir.</p>
+            <h3>Konser Repertuvarı Özeti</h3>
+            <ul>
+              <li>Bölüm I: Klasik Batı Müziği Seçkileri (W.A. Mozart, J.S. Bach, F. Chopin düzenlemeleri).</li>
+              <li>Bölüm II: Karadeniz Senfonik Çeşitlemeleri (Koro ve Orkestra birlikteliği).</li>
+              <li>Bölüm III: Türk Sanat Müziği ve Geleneksel Ezgiler.</li>
+            </ul>
+            <p>Konser tüm akademik/idari personelimiz, öğrencilerimiz ve sanatsever halkımızın katılımına açıktır.</p>
+          `,
+          attachments: [
+            { name: "Devlet_Konservatuvari_Kis_Konseri_Davetiyesi.pdf", size: "1.20 MB" }
+          ]
+        },
+
+        "teknoloji-girisimcilik": {
+          id: "teknoloji-girisimcilik",
+          title: "Teknoloji ve Girişimcilik Buluşması: Ar-Ge'den Ticarileşmeye",
+          category: "Etkinlik",
+          catClass: "cat--etkinlik",
+          ebys: "E-61080-2026/785",
+          date: "16 Aralık 2026",
+          department: "KTÜ Teknoloji Transfer Ofisi (KTÜ TTO)",
+          target: "Girişimciler, Araştırmacılar ve Öğrenciler",
+          phoneExt: "3500 / 3510",
+          email: "tto@ktu.edu.tr",
+          summary: "TÜBİTAK BİGG girişimcileri, patent sahibi akademisyenler ve melek yatırımcılar Teknokent Konferans Salonu'nda buluşuyor.",
+          isEvent: true,
+          eventDate: "16 Aralık 2026 Çarşamba",
+          eventTime: "13:30 – 17:30",
+          eventLocation: "KTÜ Teknokent İdare Binası Zemin Kat Konferans Salonu",
+          eventMode: "Kayıtlı katılımcılara açıktır (Ön kayıt internetten yapılabilir)",
+          content: `
+            <p>KTÜ Teknoloji Transfer Ofisi (KTÜ TTO) ve KTÜ Teknokent ortaklığıyla düzenlenen <strong>Teknoloji ve Girişimcilik Buluşması</strong>, bölgemizdeki inovatif girişimcilik ekosistemini güçlendirmek amacıyla gerçekleştirilmektedir.</p>
+            <p>Buluşmada TÜBİTAK 1512 BİGG hibe desteği alan start-up ekipleri yatırım sunumlarını gerçekleştirecek, üniversite-sanayi iş birliği kapsamında ticarileşen patentli teknolojilerin hikayeleri paylaşılacaktır.</p>
+            <h3>Etkinlik Başlıkları</h3>
+            <ul>
+              <li>Derin Teknoloji (Deep-Tech) Girişimlerinde Fikri ve Sınai Mülkiyet Stratejisi.</li>
+              <li>Yatırımcı Gözüyle Erken Aşama Girişim Değerleme Modelleri.</li>
+              <li>KTÜ Ön Kuluçka ve Prototip Atölyesi Olanakları.</li>
+              <li>Demo Day ve Yatırımcı Ağ Oluşturma (Networking) Kokteyli.</li>
+            </ul>
+          `,
+          attachments: [
+            { name: "Teknoloji_ve_Girisimcilik_Bulusmasi_Program_Akisi.pdf", size: "940 KB" }
+          ]
+        },
+
+        "final-takvimi": {
+          id: "final-takvimi",
+          title: "2026–2027 Güz Yarıyılı Final Sınav Takvimi Yayımlandı",
+          category: "Akademik",
+          catClass: "cat--akademik",
+          ebys: "E-61080-2026/894",
+          date: "24 Kasım 2026",
+          department: "Öğrenci İşleri Daire Başkanlığı",
+          target: "Tüm Öğrenciler ve Öğretim Elemanları",
+          phoneExt: "2140 / 2141",
+          email: "oidb@ktu.edu.tr",
+          summary: "Fakülte Yönetim Kurulu kararları uyarınca 2026-2027 Güz dönemi yarıyıl sonu sınav programı, derslik dağılımları ve gözetmenlik listeleri ilan edilmiştir.",
+          content: `
+            <p>2026-2027 Eğitim-Öğretim Yılı Güz Yarıyılı genel (final) sınavları Senatomuz tarafından onaylanan akademik takvim gereğince 04 Ocak 2027 – 17 Ocak 2027 tarihleri arasında Kanuni ve Fatih Kampüslerindeki derslik ve amfilerde yüz yüze gerçekleştirilecektir.</p>
+            <p>Öğrencilerimiz sınav giriş yerlerini, gün ve oturum saatlerini Öğrenci Bilgi Sistemi (ÖBS) üzerinden "Sınavlarım" sekmesinden kontrol edebilirler. Sınav çakışması olan öğrencilerin 18 Aralık 2026 tarihine kadar ilgili bölüm sekreterliklerine dilekçe ile başvurmaları gerekmektedir.</p>
+            <h3>Sınav Kuralları ve Önemli Hatırlatmalar</h3>
+            <ul>
+              <li>Öğrencilerin sınav salonuna fotoğraflı KTÜ Öğrenci Kimlik Kartı ve resmi kimlik belgeleri (Nüfus Cüzdanı / T.C. Kimlik Kartı / Pasaport) ile gelmeleri zorunludur.</li>
+              <li>Programlanabilir hesap makinesi ve akıllı saat gibi elektronik cihazların sınav salonlarına sokulması sınav yönergesi gereği yasaktır.</li>
+              <li>Sınav başlangıcından sonraki ilk 15 dakika içinde salona gelen öğrenciler sınava alınır, ek süre verilmez; ilk 30 dakika salondan çıkış yapılamaz.</li>
+            </ul>
+          `,
+          attachments: [
+            { name: "2026_2027_Guz_Final_Sinav_Programi_Genel_Cizelge.pdf", size: "2.10 MB" },
+            { name: "KTU_Sinav_Uygulama_Esaslari_Yonergesi.pdf", size: "540 KB" }
+          ]
+        },
+
+        "sistem-bakimi": {
+          id: "sistem-bakimi",
+          title: "Planlı Sistem Bakımı ve Veritabanı Optimizasyonu",
+          category: "Sistem",
+          catClass: "cat--sistem",
+          ebys: "BİDB-2026/104",
+          date: "15 Kasım 2026",
+          department: "Bilgi İşlem Daire Başkanlığı (BİDB)",
+          target: "Tüm Üniversite Kullanıcıları",
+          phoneExt: "3000 / 3001",
+          email: "bidb@ktu.edu.tr",
+          summary: "Merkezi sunucu kümeleri, SAN depolama ve veritabanı altyapısında yapılacak planlı bakım nedeniyle 29 Kasım Pazar gecesi kısa süreli kesintiler yaşanabilir.",
+          content: `
+            <p>Üniversitemiz kampüs omurgası, kurumsal sanallaştırma platformu ve Öğrenci Bilgi Sistemi (ÖBS) veri tabanı sunucularında performans artırımı ve güvenlik yamalarının uygulanması amacıyla planlı bakım çalışması icra edilecektir.</p>
+            <p>Çalışma <strong>29 Kasım 2026 Pazar gecesi 02:00 – 05:00</strong> saatleri arasında gerçekleştirilecek olup, çalışma aralığında merkezi kimlik doğrulama (SSO), Eduroam kablosuz ağ bağlantısı ve web portallarına erişimde 10-15 dakikalık kesintiler meydana gelebilecektir.</p>
+            <p>Kullanıcılarımızın veri kaybı yaşamaması adına acil sınav notu girişi veya belge üretim işlemlerini planlı bakım saatinden önce tamamlamaları önemle rica olunur.</p>
+          `,
+          attachments: [
+            { name: "Planli_Sistem_Bakimi_Teknik_Is_Plani.pdf", size: "410 KB" }
+          ]
+        }
+      };
+
+      // Helper to read localStorage
+      function readJSON(key, fallback) {
+        try {
+          const value = window.localStorage.getItem(key);
+          return value ? JSON.parse(value) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      // Read custom posts saved from admin.html
+      const localPosts = readJSON("ktu_admin_posts", []);
+
+      // Parse ID from URL parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryId = (urlParams.get("id") || "").trim().toLowerCase();
+
+      // Resolve current item:
+      // 1. Check local storage if ID is numeric or matches custom post
+      let currentItem = null;
+
+      if (queryId) {
+        // Look in localPosts first (by id number, string, or title slug)
+        const foundLocal = localPosts.find((p) => {
+          return String(p.id).toLowerCase() === queryId ||
+                 (p.title && p.title.toLowerCase().includes(queryId));
+        });
+
+        if (foundLocal) {
+          const cat = foundLocal.category || "Genel";
+          let cClass = "cat--ogrenci";
+          if (cat === "Akademik") cClass = "cat--akademik";
+          else if (cat === "Personel") cClass = "cat--personel";
+          else if (cat === "Etkinlik") cClass = "cat--etkinlik";
+          else if (cat === "Sistem") cClass = "cat--sistem";
+
+          currentItem = {
+            id: String(foundLocal.id),
+            title: foundLocal.title,
+            category: foundLocal.category || "Duyuru",
+            catClass: cClass,
+            ebys: foundLocal.ebys || "E-61080-2026/" + foundLocal.id,
+            date: foundLocal.date || "Kasım 2026",
+            department: "Bilgi İşlem & Rektörlük Genel Sekreterlik",
+            target: foundLocal.target || "Tüm Üniversite",
+            phoneExt: "3000 / 2140",
+            email: "bidb@ktu.edu.tr",
+            summary: foundLocal.summary || "Yönetim Konsolu üzerinden yayımlanan resmi duyuru içeriği.",
+            content: `<p>${escapeHtml(foundLocal.content || foundLocal.summary || "")}</p><p>Detaylı bilgi ve başvuru takvimi için ilgili birim duyurularını takip ediniz.</p>`,
+            attachments: [
+              { name: "Resmi_Duyuru_Ek_Evrak_" + foundLocal.id + ".pdf", size: "1.2 MB" }
+            ]
+          };
+        } else if (catalog[queryId]) {
+          currentItem = catalog[queryId];
+        } else {
+          // Check by numeric mapping or partial slug
+          const mapNumeric = {
+            "1": "final-takvimi",
+            "2": "siber-vatan",
+            "3": "kariyer-gunleri",
+            "4": "sistem-bakimi"
+          };
+          if (mapNumeric[queryId] && catalog[mapNumeric[queryId]]) {
+            currentItem = catalog[mapNumeric[queryId]];
+          } else {
+            // Find in catalog by partial match
+            const keyMatch = Object.keys(catalog).find((k) => queryId.includes(k) || k.includes(queryId));
+            if (keyMatch) {
+              currentItem = catalog[keyMatch];
+            }
+          }
+        }
+      }
+
+      // Fallback default if not found
+      if (!currentItem) {
+        currentItem = catalog["siber-vatan"];
+      }
+
+      // Render Current Item into DOM
+      function renderItem(item) {
+        document.title = item.title + " | KTÜ Duyuru Portalı";
+        
+        // Breadcrumbs
+        const bcTitle = document.getElementById("breadcrumbTitle");
+        const bcCat = document.getElementById("breadcrumbCategory");
+        if (bcTitle) bcTitle.textContent = item.title;
+        if (bcCat) {
+          bcCat.textContent = item.category;
+          bcCat.className = "badge-cat " + (item.catClass || "cat--ogrenci");
+        }
+
+        // Header pills
+        const catBadge = document.getElementById("postCategoryBadge");
+        if (catBadge) {
+          catBadge.textContent = item.category;
+          catBadge.className = "badge-cat " + (item.catClass || "cat--ogrenci");
+        }
+
+        const ebysCode = document.getElementById("postEbysCode");
+        if (ebysCode) ebysCode.textContent = item.ebys || "E-61080-2026/01";
+
+        // Main text
+        const postTitle = document.getElementById("postTitle");
+        if (postTitle) postTitle.textContent = item.title;
+
+        const postDate = document.getElementById("postDate");
+        if (postDate) postDate.textContent = item.date;
+
+        const postDept = document.getElementById("postDepartment");
+        if (postDept) postDept.textContent = item.department;
+
+        const postTarget = document.getElementById("postTarget");
+        if (postTarget) postTarget.textContent = item.target;
+
+        const postSummary = document.getElementById("postSummary");
+        if (postSummary) postSummary.textContent = item.summary;
+
+        const postContent = document.getElementById("postContent");
+        if (postContent) postContent.innerHTML = item.content;
+
+        // Event Box Handling
+        const eventBox = document.getElementById("eventBox");
+        if (item.isEvent) {
+          eventBox.style.display = "block";
+          document.getElementById("eventDateTxt").textContent = item.eventDate || item.date;
+          document.getElementById("eventTimeTxt").textContent = item.eventTime || "Giriş Serbest";
+          document.getElementById("eventLocationTxt").textContent = item.eventLocation || "Kanuni Kampüsü";
+          document.getElementById("eventModeTxt").textContent = item.eventMode || "Açık ve Ücretsiz Katılım";
+        } else {
+          eventBox.style.display = "none";
+        }
+
+        // Sidebar info
+        const sidebarPhoneExt = document.getElementById("sidebarPhoneExt");
+        if (sidebarPhoneExt) sidebarPhoneExt.textContent = item.phoneExt || "3000 / 2140";
+
+        const sidebarEmail = document.getElementById("sidebarEmail");
+        if (sidebarEmail) sidebarEmail.textContent = item.email || "oidb@ktu.edu.tr";
+
+        // Attachments
+        const attachmentsBox = document.getElementById("attachmentsBox");
+        if (attachmentsBox && item.attachments && item.attachments.length) {
+          let attHtml = `
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              Resmi Ek Belgeler ve Kılavuzlar
+            </h4>
+          `;
+          item.attachments.forEach((att) => {
+            attHtml += `
+              <div class="attachment-card">
+                <div class="attachment-left">
+                  <div class="attachment-icon">PDF</div>
+                  <div class="attachment-meta">
+                    <div class="attachment-name">${escapeHtml(att.name)}</div>
+                    <div class="attachment-size">Boyut: ${escapeHtml(att.size)} · E-İmzalı Doğrulanmış Belge</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-download" onclick="downloadAttachment('${escapeHtml(att.name)}')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  İndir (PDF)
+                </button>
+              </div>
+            `;
+          });
+          attachmentsBox.innerHTML = attHtml;
+          attachmentsBox.style.display = "block";
+        }
+      }
+
+      // Render Sidebar Recent Items
+      function renderSidebarList() {
+        const container = document.getElementById("recentListContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        // Combine catalog items + local posts
+        const list = [];
+        
+        // Add custom posts if any
+        localPosts.slice(0, 3).forEach((lp) => {
+          list.push({
+            id: String(lp.id),
+            title: lp.title,
+            category: lp.category || "Duyuru",
+            date: lp.date || "Güncel",
+            url: "duyuru-detay.html?id=" + encodeURIComponent(String(lp.id))
+          });
+        });
+
+        // Add catalog items
+        Object.keys(catalog).forEach((key) => {
+          const it = catalog[key];
+          list.push({
+            id: it.id,
+            title: it.title,
+            category: it.category,
+            date: it.date,
+            url: "duyuru-detay.html?id=" + it.id
+          });
+        });
+
+        // Render top 6 items
+        list.slice(0, 6).forEach((entry) => {
+          const isCurrent = entry.id === currentItem.id;
+          const el = document.createElement("div");
+          el.className = "recent-item" + (isCurrent ? " is-current" : "");
+          el.innerHTML = `
+            <a href="${entry.url}">
+              <div class="recent-item__meta">
+                <span>${escapeHtml(entry.category)}</span>
+                <span>·</span>
+                <span>${escapeHtml(entry.date)}</span>
+              </div>
+              <div class="recent-item__title">${escapeHtml(entry.title)}</div>
+            </a>
+          `;
+          container.appendChild(el);
+        });
+      }
+
+      // Update current year
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Initial execution
+      renderItem(currentItem);
+      renderSidebarList();
+
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+    })();
+
+    // Global action helpers
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      const text = document.getElementById("toastText");
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.add("is-active");
+      window.clearTimeout(window._toastTimer);
+      window._toastTimer = window.setTimeout(() => {
+        toast.classList.remove("is-active");
+      }, 3500);
+    }
+
+    function copyPageLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast("Duyuru bağlantısı panoya kopyalandı.");
+        }).catch(() => {
+          showToast("Bağlantı kopyalandı: " + window.location.href);
+        });
+      } else {
+        showToast("Bağlantı: " + window.location.href);
+      }
+    }
+
+    function downloadAttachment(filename) {
+      showToast(filename + " belgesi indiriliyor...");
+      // Simulate file download
+      window.setTimeout(() => {
+        const dummyContent = "%PDF-1.4 ... T.C. Karadeniz Teknik Üniversitesi Resmi Belgesi (" + filename + ")";
+        const blob = new Blob([dummyContent], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 600);
+    }
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

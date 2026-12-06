@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00243f">
+  <title>Öğrenci Bilgi Sistemi (ÖBS) | Karadeniz Teknik Üniversitesi</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ktu-navy: #00243f;
+      --ktu-navy-dark: #00182c;
+      --ktu-blue: #005a9c;
+      --ktu-blue-hover: #00487c;
+      --ktu-accent: #1b71ac;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --paper: #ffffff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--slate-800);
+      background-color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    ul { list-style: none; }
+
+    /* Top Identity Bar */
+    .top-bar {
+      background: var(--ktu-navy-dark);
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .top-bar__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-bar__unit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .top-bar__tag {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #e2e8f0;
+      font-size: 11px;
+    }
+    .top-bar__links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .top-bar__links a {
+      color: #cbd5e1;
+      transition: color .15s;
+    }
+    .top-bar__links a:hover {
+      color: #ffffff;
+    }
+
+    /* Header (assets/css/site-header.css) */
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-brand img {
+      height: 42px;
+      width: auto;
+    }
+    .header-brand__sep {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .header-brand__title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .header-brand__sub {
+      font-size: 11.5px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Student Snapshot in Header */
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .student-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px 14px 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .student-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--ktu-blue);
+      color: #ffffff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    .student-details {
+      display: flex;
+      flex-direction: column;
+    }
+    .student-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .student-meta {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hdr-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      color: #e2e8f0;
+      display: grid;
+      place-items: center;
+      transition: all .15s;
+      position: relative;
+    }
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .hdr-btn__dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 1.5px solid var(--ktu-navy);
+    }
+
+    .btn-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      height: 36px;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fca5a5;
+      transition: all .15s;
+    }
+    .btn-logout:hover {
+      background: rgba(220, 38, 38, 0.35);
+      color: #ffffff;
+    }
+
+    /* Sub Navigation Bar / Semester Bar */
+    .semester-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 0;
+    }
+    .semester-bar__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cur-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .status-chip--active {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+    .quick-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12.5px;
+    }
+    .stat-pair {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-pair__label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-pair__val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      font-family: var(--mono);
+    }
+
+    /* Page Layout Grid */
+    .page-layout {
+      max-width: 1440px;
+      width: 100%;
+      margin: 24px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Sidebar Menu */
+    .side-nav {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .side-nav__head {
+      padding: 14px 18px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .side-nav__menu {
+      padding: 8px 0;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--slate-700);
+      border: none;
+      background: transparent;
+      text-align: left;
+      border-left: 3px solid transparent;
+      transition: all .15s;
+    }
+    .nav-btn:hover {
+      background: var(--slate-50);
+      color: var(--ktu-blue);
+    }
+    .nav-btn.is-active {
+      background: #eff6ff;
+      color: var(--ktu-blue);
+      font-weight: 600;
+      border-left-color: var(--ktu-blue);
+    }
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .nav-btn__badge {
+      margin-left: auto;
+      background: var(--ktu-blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .side-nav__divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 8px 0;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* Card Component */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .card__header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+    .card__title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card__title svg {
+      color: var(--ktu-blue);
+      flex: 0 0 auto;
+    }
+    .card__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card__action-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ktu-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card__action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Official Table */
+    .table-responsive {
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .official-table th {
+      background: var(--slate-50);
+      color: var(--slate-600);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--slate-200);
+      white-space: nowrap;
+    }
+    .official-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+    .official-table tr:last-child td {
+      border-bottom: none;
+    }
+    .official-table tr:hover td {
+      background: #fafcff;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+      background: var(--slate-100);
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--slate-300);
+    }
+    .course-title-cell {
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .course-instructor {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .grade--aa { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .grade--ba { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .grade--bb { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
+    .grade--cb { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .grade--pending { background: var(--slate-100); color: var(--slate-500); border: 1px solid var(--slate-300); font-size: 11px; }
+
+    .attendance-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .attendance-track {
+      width: 60px;
+      height: 6px;
+      background: var(--slate-200);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .attendance-fill {
+      height: 100%;
+      background: var(--success);
+    }
+    .attendance-txt {
+      font-size: 11px;
+      color: var(--slate-500);
+      font-family: var(--mono);
+    }
+
+    /* Timetable Grid View */
+    .timetable-view {
+      display: none;
+      padding: 20px;
+    }
+    .timetable-view.is-active {
+      display: block;
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 80px repeat(5, 1fr);
+      gap: 1px;
+      background: var(--slate-200);
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .schedule-header {
+      background: var(--slate-100);
+      padding: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--slate-600);
+      text-transform: uppercase;
+    }
+    .schedule-time-cell {
+      background: var(--slate-50);
+      padding: 12px 6px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--slate-500);
+      text-align: center;
+      display: grid;
+      place-items: center;
+    }
+    .schedule-cell {
+      background: #ffffff;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      min-height: 68px;
+    }
+    .schedule-cell--occupied {
+      background: #f0f7ff;
+      border-left: 3px solid var(--ktu-blue);
+    }
+    .occupied-code {
+      font-weight: 700;
+      color: var(--ktu-navy);
+      font-size: 11px;
+    }
+    .occupied-name {
+      color: var(--slate-700);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .occupied-room {
+      color: var(--slate-400);
+      font-size: 10px;
+      margin-top: 2px;
+    }
+
+    /* Right Column / Notifications & Advisor */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* Advisor Card */
+    .advisor-box {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .advisor-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .advisor-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      font-size: 14px;
+    }
+    .advisor-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+    }
+    .advisor-role {
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+    .btn-contact-advisor {
+      width: 100%;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+      transition: all .15s;
+    }
+    .btn-contact-advisor:hover {
+      background: var(--slate-100);
+      color: var(--ktu-blue);
+      border-color: var(--ktu-blue);
+    }
+
+    /* Official Bulletins */
+    .bulletin-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .bulletin-item {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      transition: background .12s;
+    }
+    .bulletin-item:last-child {
+      border-bottom: none;
+    }
+    .bulletin-item:hover {
+      background: var(--slate-50);
+    }
+    .bulletin-date {
+      font-size: 10.5px;
+      color: var(--slate-400);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .bulletin-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ktu-navy);
+      line-height: 1.4;
+    }
+    .bulletin-desc {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* Modal for e-Signature Document */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.is-open {
+      display: grid;
+    }
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--slate-300);
+    }
+    .modal-head {
+      padding: 18px 24px;
+      background: var(--ktu-navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 20px;
+    }
+    .modal-body {
+      padding: 28px 32px;
+    }
+    .doc-preview {
+      border: 2px solid var(--slate-200);
+      padding: 30px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.04);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .doc-preview__head {
+      text-align: center;
+      border-bottom: 2px solid var(--ktu-navy);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .doc-preview__head h4 {
+      font-size: 15px;
+      color: var(--ktu-navy);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .doc-preview__head p {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+    .doc-qr {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      width: 64px;
+      height: 64px;
+      background: #000;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-family: var(--mono);
+      text-align: center;
+      padding: 4px;
+    }
+    .doc-info-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 16px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .doc-info-label {
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .doc-info-val {
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+    }
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background: var(--ktu-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .btn-pdf:hover {
+      background: var(--ktu-blue-hover);
+    }
+
+    /* Ek etkileşim bileşenleri */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .modal-panel--wide {
+      max-width: 880px;
+    }
+    .modal-head__sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #bfdbfe;
+      font-weight: 500;
+    }
+    .modal-foot-note {
+      margin-right: auto;
+      font-size: 11.5px;
+      color: var(--slate-500);
+      line-height: 1.4;
+      max-width: 420px;
+    }
+    .modal-footer--split {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-pdf--outline {
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+    }
+    .btn-pdf--outline:hover {
+      border-color: var(--ktu-blue);
+      color: var(--ktu-blue);
+      background: #ffffff;
+    }
+    .btn-pdf:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .transcript-summary,
+    .finance-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .finance-summary {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .summary-box {
+      padding: 12px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+      background: var(--slate-50);
+    }
+    .summary-box--accent {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .summary-box__label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .summary-box__value {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+    }
+    .semester-title {
+      margin: 18px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .semester-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+    .form-field:last-child {
+      margin-bottom: 0;
+    }
+    .form-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--slate-800);
+      font-size: 13.5px;
+    }
+    .form-textarea {
+      height: auto;
+      min-height: 116px;
+      padding: 10px 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--ktu-blue);
+      box-shadow: 0 0 0 2px rgba(0, 90, 156, 0.15);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .char-count {
+      align-self: flex-end;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      color: var(--slate-400);
+    }
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      line-height: 1.45;
+    }
+
+    .recipient-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+    }
+    .recipient-card__name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+    }
+    .recipient-card__meta {
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+
+    .advisor-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .advisor-status {
+      display: none;
+      padding: 9px 12px;
+      border: 1px solid #fde68a;
+      background: var(--warning-bg);
+      border-radius: 4px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #92400e;
+    }
+    .advisor-status.is-visible {
+      display: block;
+    }
+
+    .msg-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .msg-item {
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .msg-item:last-child {
+      border-bottom: 0;
+    }
+    .msg-item__head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+    .msg-item__head:hover {
+      background: var(--slate-50);
+    }
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--ktu-navy);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .msg-avatar--sent {
+      background: var(--success);
+    }
+    .msg-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .msg-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .msg-sender {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+    }
+    .msg-date {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--slate-400);
+      white-space: nowrap;
+    }
+    .msg-subject {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+    .msg-preview {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--slate-500);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+    }
+    .msg-body {
+      display: none;
+      padding: 0 18px 15px 64px;
+      font-size: 12.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .msg-item.is-open .msg-body {
+      display: block;
+    }
+    .msg-empty {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 13px;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-bottom: 1px solid var(--slate-200);
+      background: transparent;
+      text-align: left;
+    }
+    .notif-item:hover {
+      background: var(--slate-50);
+    }
+    .notif-item:last-child {
+      border-bottom: 0;
+    }
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--ktu-blue);
+    }
+    .notif-item.is-read .notif-dot {
+      background: var(--slate-300);
+    }
+    .notif-main {
+      display: block;
+      min-width: 0;
+      flex: 1;
+    }
+    .notif-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+    }
+    .notif-text {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+    .notif-time {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--slate-400);
+    }
+
+    .reg-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .reg-row:last-child {
+      border-bottom: 0;
+    }
+    .reg-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .reg-icon--pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .reg-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .reg-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+    .reg-desc {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      margin-top: 1px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 12px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 32px);
+      padding: 13px 18px;
+      border-left: 4px solid var(--success);
+      border-radius: 6px;
+      background: var(--ktu-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-msg.is-active {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .mobile-module-bar {
+      display: none;
+    }
+
+    @media (max-width: 1180px) {
+      .page-layout {
+        grid-template-columns: 220px 1fr;
+      }
+      .right-col {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+      }
+      .right-col {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+      .side-nav {
+        display: none;
+      }
+      .header-user .student-details {
+        display: none;
+      }
+      .quick-stats {
+        display: none;
+      }
+      .mobile-module-bar {
+        display: block;
+        max-width: 1440px;
+        margin: 16px auto -8px;
+        padding: 0 16px;
+      }
+      .mobile-module-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        background: #ffffff;
+        border: 1px solid var(--slate-200);
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .mobile-module-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--slate-500);
+        white-space: nowrap;
+      }
+      .mobile-module-select {
+        flex: 1;
+        min-width: 0;
+        height: 36px;
+        padding: 0 8px;
+        border: 1px solid var(--slate-300);
+        border-radius: 4px;
+        background: #ffffff;
+        color: var(--ktu-navy);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .schedule-grid {
+        grid-template-columns: 80px repeat(5, minmax(120px, 1fr));
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar__inner,
+      .site-header__inner,
+      .semester-bar__inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .top-bar__links,
+      .top-bar__tag {
+        display: none;
+      }
+      .header-brand {
+        gap: 10px;
+      }
+      .header-brand img {
+        height: 34px;
+      }
+      .header-brand__sep {
+        display: none;
+      }
+      .header-brand__title {
+        font-size: 14px;
+      }
+      .header-brand__sub {
+        display: none;
+      }
+      .student-details {
+        display: none;
+      }
+      .student-badge-wrap {
+        padding: 5px;
+      }
+      .cur-status {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .card__header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 16px;
+      }
+      .card__title {
+        min-width: 0;
+        font-size: 14.5px;
+        line-height: 1.35;
+      }
+      .card__actions {
+        margin-left: auto;
+      }
+      .modal-overlay {
+        padding: 10px;
+      }
+      .modal-panel {
+        max-height: 94vh;
+      }
+      .modal-head {
+        padding: 14px 16px;
+      }
+      .modal-head h3 {
+        font-size: 15px;
+      }
+      .modal-body {
+        padding: 18px;
+      }
+      .modal-footer {
+        padding: 12px 16px;
+      }
+      .modal-foot-note {
+        max-width: 100%;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .transcript-summary {
+        grid-template-columns: 1fr 1fr;
+      }
+      .finance-summary {
+        grid-template-columns: 1fr;
+      }
+      .doc-preview {
+        padding: 18px;
+      }
+      .doc-info-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .doc-info-label {
+        margin-top: 5px;
+      }
+      .msg-body {
+        padding-left: 18px;
+      }
+      .modal-head__sub {
+        font-size: 10.5px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-bar,
+      .site-header,
+      .semester-bar,
+      .page-layout,
+      .mobile-module-bar,
+      .toast-msg {
+        display: none !important;
+      }
+      .modal-overlay {
+        display: none !important;
+      }
+      .modal-overlay.is-open {
+        display: block !important;
+        position: static;
+        padding: 0;
+        background: none;
+        backdrop-filter: none;
+      }
+      .modal-overlay.is-open .modal-panel {
+        max-width: 100%;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .modal-overlay.is-open .modal-head {
+        background: #ffffff;
+        color: #000000;
+        border-bottom: 2px solid var(--ktu-navy);
+      }
+      .modal-overlay.is-open .modal-head__sub {
+        color: var(--slate-600);
+      }
+      .modal-overlay.is-open .modal-close,
+      .modal-overlay.is-open .modal-footer {
+        display: none !important;
+      }
+      .modal-overlay.is-open .modal-body {
+        padding: 0;
+      }
+      .doc-preview,
+      .modal-overlay.is-open .card {
+        box-shadow: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/site-header.css">
+</head>
+<body>
+
+  <!-- Kurumsal Üst Bilgi Çubuğu -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <nav class="topbar__links" aria-label="Kurumsal bağlantılar">
+        <a href="https://www.ktu.edu.tr/arastirmauniversitesi" target="_blank" rel="noopener noreferrer">Araştırma
+          Üniversitesi</a>
+        <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer">Kütüphane</a>
+        <a href="https://uek.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UZEM</a>
+        <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer">Akademik
+          Takvim</a>
+      </nav>
+      <nav class="topbar__actions" aria-label="Dil ve hesap bağlantıları">
+        <a href="https://www.ktu.edu.tr/en" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+
+      <div class="site-header__navigation">
+        <nav class="primary-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html#universite">Üniversite</a></li>
+            <li><a href="index.html#akademik">Akademik</a></li>
+            <li><a href="index.html#kampus">Kampüs</a></li>
+            <li><a href="index.html#duyurular">Duyurular</a></li>
+            <li><a href="index.html#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <div class="header-user">
+            <div class="header-user__badge">
+              <img class="header-user__avatar" id="headerUserAvatar" src="assets/logo.png" alt="Profil resmi">
+              <div class="header-user__info">
+                <span class="header-user__name" id="headerUserName">Burak ARSLAN</span>
+                <span class="header-user__role" id="headerUserRole">Öğrenci · 412984</span>
+              </div>
+            </div>
+          </div>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            aria-label="Menüyü aç">
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle"
+    aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="mobile-menu__brand" href="index.html" data-menu-link
+        aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Menüyü kapat">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="mobile-menu__body">
+      <h2 class="sr-only" id="mobileMenuTitle">Site menüsü</h2>
+      <p class="eyebrow">Menü</p>
+      <nav aria-label="Mobil ana menü">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#universite" data-menu-link><span aria-hidden="true">01</span>Üniversite</a></li>
+          <li><a href="index.html#akademik" data-menu-link><span aria-hidden="true">02</span>Akademik</a></li>
+          <li><a href="index.html#kampus" data-menu-link><span aria-hidden="true">03</span>Kampüs</a></li>
+          <li><a href="index.html#duyurular" data-menu-link><span aria-hidden="true">04</span>Duyurular</a></li>
+          <li><a href="index.html#iletisim" data-menu-link><span aria-hidden="true">05</span>İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__actions">
+        <div class="mobile-menu__user">
+          <img class="header-user__avatar" id="mobileHeaderUserAvatar" src="assets/logo.png" alt="Profil resmi">
+          <div class="header-user__info">
+            <span class="header-user__name" id="mobileHeaderUserName">Burak ARSLAN</span>
+            <span class="header-user__role" id="mobileHeaderUserRole">Öğrenci · 412984</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-menu__contact">
+        <p><a href="tel:+904623773000">+90 462 377 30 00</a></p>
+        <p><a href="mailto:kik@ktu.edu.tr">kik@ktu.edu.tr</a></p>
+        <p>Kanuni Kampüsü, 61080 Ortahisar / Trabzon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semester Info Strip -->
+  <div class="semester-bar">
+    <div class="semester-bar__inner">
+      <div class="cur-status">
+        <span class="status-chip status-chip--active">
+          <span style="width:6px;height:6px;background:var(--success);border-radius:50%;display:inline-block"></span>
+          Kayıt Durumu: Aktif Öğrenci
+        </span>
+        <span style="color:var(--slate-600)">Dönem: <strong>2026–2027 Güz Yarıyılı</strong></span>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-pair">
+          <span class="stat-pair__label">Genel Not Ort. (GNO)</span>
+          <span class="stat-pair__val" style="color:var(--success)">3.48 / 4.00</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">Dönem Not Ort. (YNO)</span>
+          <span class="stat-pair__val">3.62 / 4.00</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">Tamamlanan AKTS</span>
+          <span class="stat-pair__val">132 / 240</span>
+        </div>
+        <div class="stat-pair">
+          <span class="stat-pair__label">Aktif Kredi</span>
+          <span class="stat-pair__val">21 Kredi (30 AKTS)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil modül seçici -->
+  <div class="mobile-module-bar">
+    <div class="mobile-module-inner">
+      <label class="mobile-module-label" for="studentMobileNav">Modül</label>
+      <select id="studentMobileNav" class="mobile-module-select">
+        <option value="courses">Derslerim ve Notlar</option>
+        <option value="schedule">Haftalık Program</option>
+        <option value="exams">Sınav Takvimi</option>
+        <option value="doc">Karekodlu Belge Üret</option>
+        <option value="transcript">Transkript İncele</option>
+        <option value="finance">Mali Durum &amp; Harç</option>
+        <option value="registration">Ders Kayıt Durumu</option>
+        <option value="messages">Mesaj Kutusu</option>
+        <option value="notifications">Bildirimler</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Page Main Grid -->
+  <div class="page-layout">
+
+    <!-- Left Navigation -->
+    <aside class="side-nav">
+      <div class="side-nav__head">Akademik Menü</div>
+      <div class="side-nav__menu">
+        <button class="nav-btn is-active" id="tabCoursesBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Derslerim ve Notlar</span>
+          <span class="nav-btn__badge">6</span>
+        </button>
+        <button class="nav-btn" id="tabScheduleBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Haftalık Program</span>
+        </button>
+        <button class="nav-btn" id="tabExamsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span>Sınav Takvimi</span>
+        </button>
+        <button class="nav-btn" id="openRegistrationBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Ders Kayıt Durumu</span>
+          <span class="nav-btn__badge" style="background:var(--success)">Onaylı</span>
+        </button>
+        <div class="side-nav__divider"></div>
+        <button class="nav-btn" id="openDocBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Karekodlu Belge Üret</span>
+        </button>
+        <button class="nav-btn" id="openTranscriptBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Transkript İncele</span>
+        </button>
+        <button class="nav-btn" id="openFinanceBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Mali Durum & Harç</span>
+        </button>
+        <div class="side-nav__divider"></div>
+        <button class="nav-btn" id="btnMessages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Mesaj Kutusu</span>
+        </button>
+        <button class="nav-btn" id="btnNotifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Bildirimler</span>
+          <span class="nav-btn__badge" id="notifDot">•</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Main Content -->
+    <main class="main-content">
+
+      <!-- Course & Grade View -->
+      <section class="card" id="coursesCard">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            2026–2027 Güz Yarıyılı Ders ve Başarı Durumu
+          </div>
+          <div class="card__actions">
+            <span style="font-size:12px;color:var(--slate-500)">Ders Sayısı: <strong>6</strong></span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı & Öğretim Elemanı</th>
+                <th>T+U (AKTS)</th>
+                <th>Vize (%40)</th>
+                <th>Ödev/Lab (%20)</th>
+                <th>Final (%40)</th>
+                <th>Harf</th>
+                <th>Devam</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-badge">BİL 301</span></td>
+                <td>
+                  <div class="course-title-cell">Veri Yapıları ve Algoritmalar</div>
+                  <div class="course-instructor">Prof. Dr. Ahmet YILMAZ</div>
+                </td>
+                <td>3+2 (6)</td>
+                <td><strong>84</strong></td>
+                <td><strong>90</strong></td>
+                <td><strong>88</strong></td>
+                <td><span class="grade-badge grade--aa">AA</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:28%"></div></div>
+                    <span class="attendance-txt">4/14 s</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 305</span></td>
+                <td>
+                  <div class="course-title-cell">Bilgisayar Mimarisi</div>
+                  <div class="course-instructor">Doç. Dr. Selçuk ÖZTÜRK</div>
+                </td>
+                <td>3+0 (5)</td>
+                <td><strong>76</strong></td>
+                <td><strong>85</strong></td>
+                <td><strong>80</strong></td>
+                <td><span class="grade-badge grade--ba">BA</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:15%"></div></div>
+                    <span class="attendance-txt">2/14 s</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 311</span></td>
+                <td>
+                  <div class="course-title-cell">Sayısal Mantık Tasarımı</div>
+                  <div class="course-instructor">Dr. Öğr. Üyesi Elif DEMİR</div>
+                </td>
+                <td>3+2 (5)</td>
+                <td><strong>72</strong></td>
+                <td><strong>80</strong></td>
+                <td><strong>75</strong></td>
+                <td><span class="grade-badge grade--bb">BB</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:42%"></div></div>
+                    <span class="attendance-txt">6/14 s</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">MAT 205</span></td>
+                <td>
+                  <div class="course-title-cell">Olasılık ve İstatistik</div>
+                  <div class="course-instructor">Prof. Dr. Hasan ÇELİK</div>
+                </td>
+                <td>3+0 (4)</td>
+                <td><strong>65</strong></td>
+                <td><strong>75</strong></td>
+                <td><strong>70</strong></td>
+                <td><span class="grade-badge grade--cb">CB</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:21%"></div></div>
+                    <span class="attendance-txt">3/14 s</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 321</span></td>
+                <td>
+                  <div class="course-title-cell">Yazılım Mühendisliği Prensipleri</div>
+                  <div class="course-instructor">Doç. Dr. Mehmet KAYA</div>
+                </td>
+                <td>3+0 (5)</td>
+                <td><strong>92</strong></td>
+                <td><strong>95</strong></td>
+                <td><strong>90</strong></td>
+                <td><span class="grade-badge grade--aa">AA</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:7%"></div></div>
+                    <span class="attendance-txt">1/14 s</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">ENG 301</span></td>
+                <td>
+                  <div class="course-title-cell">Technical English III</div>
+                  <div class="course-instructor">Öğr. Gör. Zeynep AKSOY</div>
+                </td>
+                <td>2+0 (3)</td>
+                <td><strong>80</strong></td>
+                <td><strong>85</strong></td>
+                <td><strong>82</strong></td>
+                <td><span class="grade-badge grade--ba">BA</span></td>
+                <td>
+                  <div class="attendance-bar">
+                    <div class="attendance-track"><div class="attendance-fill" style="width:0%"></div></div>
+                    <span class="attendance-txt">0/14 s</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Timetable View -->
+      <section class="card timetable-view" id="scheduleCard">
+        <div class="card__header" style="margin:-20px -20px 20px -20px;">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+            2026–2027 Güz Yarıyılı Haftalık Ders Çizelgesi
+          </div>
+          <button type="button" class="card__action-link" id="backToCourses">Ders Listesine Dön</button>
+        </div>
+
+        <div class="schedule-grid">
+          <div class="schedule-header">Saat</div>
+          <div class="schedule-header">Pazartesi</div>
+          <div class="schedule-header">Salı</div>
+          <div class="schedule-header">Çarşamba</div>
+          <div class="schedule-header">Perşembe</div>
+          <div class="schedule-header">Cuma</div>
+
+          <div class="schedule-time-cell">08:00 - 09:50</div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 301</div>
+            <div class="occupied-name">Veri Yapıları</div>
+            <div class="occupied-room">D-301</div>
+          </div>
+          <div class="schedule-cell"></div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">MAT 205</div>
+            <div class="occupied-name">Olasılık</div>
+            <div class="occupied-room">A-204</div>
+          </div>
+          <div class="schedule-cell"></div>
+          <div class="schedule-cell"></div>
+
+          <div class="schedule-time-cell">10:00 - 11:50</div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 305</div>
+            <div class="occupied-name">Bilgisayar Mim.</div>
+            <div class="occupied-room">D-301</div>
+          </div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 321</div>
+            <div class="occupied-name">Yazılım Müh.</div>
+            <div class="occupied-room">B-102</div>
+          </div>
+          <div class="schedule-cell"></div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">ENG 301</div>
+            <div class="occupied-name">Tech English</div>
+            <div class="occupied-room">D-105</div>
+          </div>
+          <div class="schedule-cell"></div>
+
+          <div class="schedule-time-cell">13:00 - 14:50</div>
+          <div class="schedule-cell"></div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 311</div>
+            <div class="occupied-name">Sayısal Mantık</div>
+            <div class="occupied-room">D-201</div>
+          </div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 301 Lab</div>
+            <div class="occupied-name">Algoritmalar Lab</div>
+            <div class="occupied-room">Lab-2</div>
+          </div>
+          <div class="schedule-cell"></div>
+          <div class="schedule-cell schedule-cell--occupied">
+            <div class="occupied-code">BİL 311 Lab</div>
+            <div class="occupied-name">Sayısal Lab</div>
+            <div class="occupied-room">Donanım Lab</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exam Schedule View -->
+      <section class="card" id="examsCard" style="display:none;">
+        <div class="card__header">
+          <div class="card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+            2026–2027 Güz Yarıyılı Final Sınav Takvimi
+          </div>
+          <button type="button" class="card__action-link" id="backToCourses2">Ders Listesine Dön</button>
+        </div>
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Ders Kodu & Adı</th>
+                <th>Sınav Tarihi</th>
+                <th>Saat</th>
+                <th>Sınav Salonu</th>
+                <th>Sıra No</th>
+                <th>Gözetmen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BİL 301</strong> · Veri Yapıları ve Algoritmalar</td>
+                <td>05 Ocak 2027</td>
+                <td>10:00</td>
+                <td>D-301, D-302</td>
+                <td>42</td>
+                <td>Arş. Gör. Can YILMAZ</td>
+              </tr>
+              <tr>
+                <td><strong>BİL 305</strong> · Bilgisayar Mimarisi</td>
+                <td>08 Ocak 2027</td>
+                <td>14:00</td>
+                <td>D-301</td>
+                <td>18</td>
+                <td>Arş. Gör. Merve AYDIN</td>
+              </tr>
+              <tr>
+                <td><strong>MAT 205</strong> · Olasılık ve İstatistik</td>
+                <td>12 Ocak 2027</td>
+                <td>10:00</td>
+                <td>Amfi-1</td>
+                <td>87</td>
+                <td>Öğr. Gör. Hakan EREN</td>
+              </tr>
+              <tr>
+                <td><strong>BİL 311</strong> · Sayısal Mantık Tasarımı</td>
+                <td>15 Ocak 2027</td>
+                <td>13:30</td>
+                <td>D-201, D-202</td>
+                <td>29</td>
+                <td>Arş. Gör. Seda KOÇ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-col">
+
+      <!-- Academic Advisor Box -->
+      <div class="card advisor-box">
+        <div style="font-size:11px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.05em">
+          Akademik Danışman
+        </div>
+        <div class="advisor-meta">
+          <div class="advisor-avatar">SÖ</div>
+          <div>
+            <div class="advisor-title">Doç. Dr. Selçuk ÖZTÜRK</div>
+            <div class="advisor-role">Bilgisayar Müh. Bölümü · Oda: 304</div>
+          </div>
+        </div>
+        <div class="advisor-actions">
+          <button type="button" class="btn-contact-advisor" id="openMessageBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Danışmana Mesaj Gönder
+          </button>
+          <button type="button" class="btn-contact-advisor" id="openAppointmentBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Randevu Talep Et
+          </button>
+        </div>
+        <p class="advisor-status" id="appointmentStatus"></p>
+      </div>
+
+      <!-- Official Bulletins -->
+      <div class="card">
+        <div class="card__header">
+          <div class="card__title" style="font-size:14.5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+            Resmi Fakülte Duyuruları
+          </div>
+        </div>
+        <div class="bulletin-list">
+          <div class="bulletin-item">
+            <div class="bulletin-date">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              24 Kasım 2026 · Sayı: E-61080-2026/894
+            </div>
+            <div class="bulletin-title">2026–2027 Güz Final Sınav Çizelgesi</div>
+            <div class="bulletin-desc">Fakülte Yönetim Kurulu kararı uyarınca final sınavları Kanuni Kampüsü dersliklerinde yüz yüze icra edilecektir.</div>
+          </div>
+
+          <div class="bulletin-item">
+            <div class="bulletin-date">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              20 Kasım 2026 · Sayı: E-61080-2026/842
+            </div>
+            <div class="bulletin-title">BİDER & TÜBİTAK 2209 Proje Başvuruları</div>
+            <div class="bulletin-desc">Lisans öğrencileri araştırma projeleri destekleme programı için bölüm danışman onayları açılmıştır.</div>
+          </div>
+
+          <div class="bulletin-item">
+            <div class="bulletin-date">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              16 Kasım 2026 · Sayı: E-61080-2026/790
+            </div>
+            <div class="bulletin-title">Kütüphane Vize & Final 7/24 Çalışma Düzeni</div>
+            <div class="bulletin-desc">Merkez Kütüphane salonları ve çalışma amfileri sınav dönemi boyunca kesintisiz açık olacaktır.</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Transkript Modalı -->
+  <div class="modal-overlay" id="transcriptModal">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <h3>Resmi Transkript</h3>
+          <p class="modal-head__sub">Burak ARSLAN · 412984 · Bilgisayar Mühendisliği</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="transcript-summary">
+          <div class="summary-box">
+            <span class="summary-box__label">Genel Not Ortalaması</span>
+            <span class="summary-box__value">3.48 / 4.00</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-box__label">Tamamlanan AKTS</span>
+            <span class="summary-box__value">132 / 240</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-box__label">Toplam Kredi</span>
+            <span class="summary-box__value">118</span>
+          </div>
+          <div class="summary-box summary-box--accent">
+            <span class="summary-box__label">Akademik Durum</span>
+            <span class="summary-box__value" style="color:var(--success)">Aktif</span>
+          </div>
+        </div>
+
+        <div class="semester-title">2025–2026 Güz Yarıyılı</div>
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı</th>
+                <th>T+U (AKTS)</th>
+                <th>Harf Notu</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-badge">BİL 201</span></td>
+                <td>Nesne Yönelimli Programlama</td>
+                <td>3+2 (5)</td>
+                <td><span class="grade-badge grade--aa">AA</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 203</span></td>
+                <td>Ayrık Matematik</td>
+                <td>3+0 (5)</td>
+                <td><span class="grade-badge grade--ba">BA</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">MAT 201</span></td>
+                <td>Diferansiyel Denklemler</td>
+                <td>3+0 (4)</td>
+                <td><span class="grade-badge grade--bb">BB</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">FİZ 201</span></td>
+                <td>Fizik I</td>
+                <td>3+2 (5)</td>
+                <td><span class="grade-badge grade--cb">CB</span></td>
+                <td>Başarılı</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="semester-title">2025–2026 Bahar Yarıyılı</div>
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı</th>
+                <th>T+U (AKTS)</th>
+                <th>Harf Notu</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-badge">BİL 202</span></td>
+                <td>İşletim Sistemleri</td>
+                <td>3+2 (5)</td>
+                <td><span class="grade-badge grade--aa">AA</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 204</span></td>
+                <td>Veritabanı Yönetimi</td>
+                <td>3+2 (5)</td>
+                <td><span class="grade-badge grade--aa">AA</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">MAT 202</span></td>
+                <td>Lineer Cebir</td>
+                <td>3+0 (4)</td>
+                <td><span class="grade-badge grade--ba">BA</span></td>
+                <td>Başarılı</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">FİZ 202</span></td>
+                <td>Fizik II</td>
+                <td>3+2 (5)</td>
+                <td><span class="grade-badge grade--bb">BB</span></td>
+                <td>Başarılı</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer--split">
+        <span class="modal-foot-note">Bu döküm bilgilendirme amaçlıdır. Islak imzalı resmi transkript Öğrenci İşleri Daire Başkanlığından alınır.</span>
+        <button type="button" class="btn-pdf" data-print>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          PDF İndir &amp; Yazdır
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mali Durum Modalı -->
+  <div class="modal-overlay" id="financeModal">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <h3>Mali Durum ve Harç Bilgileri</h3>
+          <p class="modal-head__sub">Öğrenci No: 412984 · 2026–2027 Eğitim-Öğretim Yılı</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="finance-summary">
+          <div class="summary-box">
+            <span class="summary-box__label">Toplam Tahakkuk</span>
+            <span class="summary-box__value" id="financeTotal">3.010,00 TL</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-box__label">Ödenen Tutar</span>
+            <span class="summary-box__value" id="financePaid" style="color:var(--success)">1.450,00 TL</span>
+          </div>
+          <div class="summary-box summary-box--accent">
+            <span class="summary-box__label">Kalan Borç</span>
+            <span class="summary-box__value" id="financeRemaining" style="color:var(--warning)">1.560,00 TL</span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Dönem</th>
+                <th>Açıklama</th>
+                <th>Son Ödeme</th>
+                <th>Tutar</th>
+                <th>Durum</th>
+                <th>Ödeme Kanalı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026–2027 Güz</td>
+                <td>Öğrenci Katkı Payı</td>
+                <td>12.09.2026</td>
+                <td><strong>1.450,00 TL</strong></td>
+                <td><span class="status-chip status-chip--active">Ödendi</span></td>
+                <td>Ziraat Bankası</td>
+              </tr>
+              <tr>
+                <td>2026–2027 Bahar</td>
+                <td>Öğrenci Katkı Payı</td>
+                <td>12.02.2027</td>
+                <td><strong>1.560,00 TL</strong></td>
+                <td><span class="status-chip" id="financeSpringStatus" style="background:var(--warning-bg);color:var(--warning);border:1px solid #fde68a">Ödeme Bekliyor</span></td>
+                <td id="financeSpringChannel">—</td>
+              </tr>
+              <tr>
+                <td>Kütüphane</td>
+                <td>Gecikme Cezası</td>
+                <td>—</td>
+                <td><strong>0,00 TL</strong></td>
+                <td><span class="status-chip status-chip--active">Borç Yok</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer--split">
+        <span class="modal-foot-note">Ödemeleriniz Ziraat Bankası sanal POS altyapısı üzerinden güvenli olarak tahsil edilir.</span>
+        <button type="button" class="btn-pdf" id="payFinanceBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Ödemeyi Tamamla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danışmana Mesaj Modalı -->
+  <div class="modal-overlay" id="messageModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3>Danışmanınıza Mesaj Gönder</h3>
+          <p class="modal-head__sub">Mesajınız ÖBS mesaj merkezi üzerinden iletilir</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="recipient-card">
+          <div class="advisor-avatar">SÖ</div>
+          <div>
+            <div class="recipient-card__name">Doç. Dr. Selçuk ÖZTÜRK</div>
+            <div class="recipient-card__meta">Bilgisayar Mühendisliği · Oda 304 · selcuk.ozturk@ktu.edu.tr</div>
+          </div>
+        </div>
+
+        <form id="advisorMessageForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="messageSubject">Konu</label>
+              <input type="text" id="messageSubject" class="form-input" maxlength="90" placeholder="Örn: Ders kaydı hakkında" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="messagePriority">Öncelik</label>
+              <select id="messagePriority" class="form-select">
+                <option value="Normal">Normal</option>
+                <option value="Önemli">Önemli</option>
+                <option value="Acil">Acil</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="messageBody">Mesajınız</label>
+            <textarea id="messageBody" class="form-textarea" maxlength="500" placeholder="Danışmanınıza iletmek istediğiniz mesajı yazınız..." required></textarea>
+            <span class="char-count" id="messageCharCount">0 / 500</span>
+          </div>
+          <p class="form-hint">Mesajlarınız danışmanınızın ÖBS mesaj kutusuna düşer. Yanıt süresi genellikle 1–2 iş günüdür.</p>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" form="advisorMessageForm" class="btn-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Mesajı Gönder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danışman Randevu Modalı -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3>Danışman Randevu Talebi</h3>
+          <p class="modal-head__sub">Doç. Dr. Selçuk ÖZTÜRK · Bilgisayar Mühendisliği</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="appointmentDate">Randevu Tarihi</label>
+              <input type="date" id="appointmentDate" class="form-input" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="appointmentTime">Saat</label>
+              <select id="appointmentTime" class="form-select" required>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="appointmentSubject">Görüşme Konusu</label>
+            <select id="appointmentSubject" class="form-select">
+              <option>Ders kaydı ve danışmanlık</option>
+              <option>Not ve sınav değerlendirmesi</option>
+              <option>Staj ve mesleki uygulama</option>
+              <option>Bitirme projesi</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="appointmentNote">Ek Not (Opsiyonel)</label>
+            <textarea id="appointmentNote" class="form-textarea" maxlength="240" placeholder="Görüşmede ele almak istediğiniz konuları kısaca yazabilirsiniz."></textarea>
+          </div>
+          <p class="form-hint">Randevu talebiniz danışman onayına gönderilir. Onay durumu ÖBS üzerinden bildirilir.</p>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" form="appointmentForm" class="btn-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Randevu Talebi Gönder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mesaj Kutusu Modalı -->
+  <div class="modal-overlay" id="inboxModal">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <h3>Mesaj Kutusu</h3>
+          <p class="modal-head__sub">Danışman, Öğrenci İşleri ve sistem bildirimleri</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" style="padding:0;">
+        <div class="msg-list" id="inboxList"></div>
+      </div>
+      <div class="modal-footer modal-footer--split">
+        <span class="modal-foot-note">Mesaj geçmişiniz ÖBS oturumunuz boyunca saklanır.</span>
+        <button type="button" class="btn-pdf" id="openMessageFromInbox">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          Yeni Mesaj
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirimler Modalı -->
+  <div class="modal-overlay" id="notificationsModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3>Bildirimler</h3>
+          <p class="modal-head__sub">ÖBS bildirim merkezi</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" style="padding:0;">
+        <div id="notifList"></div>
+      </div>
+      <div class="modal-footer modal-footer--split">
+        <span class="modal-foot-note" id="notifSummary">Okunmamış bildirimleriniz var.</span>
+        <button type="button" class="btn-pdf btn-pdf--outline" id="markAllReadBtn">Tümünü Okundu İşaretle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ders Kayıt Durumu Modalı -->
+  <div class="modal-overlay" id="registrationModal">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <h3>Ders Kayıt ve Danışman Onayı</h3>
+          <p class="modal-head__sub">2026–2027 Güz Yarıyılı · Kayıt Dönemi: 02–06 Eylül 2026</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="transcript-summary">
+          <div class="summary-box">
+            <span class="summary-box__label">Seçilen Ders</span>
+            <span class="summary-box__value">6</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-box__label">Toplam AKTS</span>
+            <span class="summary-box__value">30</span>
+          </div>
+          <div class="summary-box">
+            <span class="summary-box__label">Danışman Onayı</span>
+            <span class="summary-box__value" style="color:var(--success)">Onaylandı</span>
+          </div>
+          <div class="summary-box summary-box--accent">
+            <span class="summary-box__label">ÖİDB Kaydı</span>
+            <span class="summary-box__value" style="color:var(--success)">Kesinleşti</span>
+          </div>
+        </div>
+
+        <div class="reg-row">
+          <span class="reg-icon">✓</span>
+          <div class="reg-main">
+            <div class="reg-title">Ders seçimi tamamlandı</div>
+            <div class="reg-desc">06 Eylül 2026 · 6 ders ve 30 AKTS sisteme işlendi.</div>
+          </div>
+          <span class="status-chip status-chip--active">Tamamlandı</span>
+        </div>
+        <div class="reg-row">
+          <span class="reg-icon">✓</span>
+          <div class="reg-main">
+            <div class="reg-title">Danışman onayı alındı</div>
+            <div class="reg-desc">07 Eylül 2026 · Doç. Dr. Selçuk ÖZTÜRK tarafından onaylandı.</div>
+          </div>
+          <span class="status-chip status-chip--active">Tamamlandı</span>
+        </div>
+        <div class="reg-row">
+          <span class="reg-icon">✓</span>
+          <div class="reg-main">
+            <div class="reg-title">Öğrenci İşleri kontrolü</div>
+            <div class="reg-desc">08 Eylül 2026 · AKTS ve ders ön koşulları doğrulandı.</div>
+          </div>
+          <span class="status-chip status-chip--active">Tamamlandı</span>
+        </div>
+        <div class="reg-row">
+          <span class="reg-icon">✓</span>
+          <div class="reg-main">
+            <div class="reg-title">Kesin kayıt</div>
+            <div class="reg-desc">09 Eylül 2026 · Ders kaydınız kesinleşti.</div>
+          </div>
+          <span class="status-chip status-chip--active">Tamamlandı</span>
+        </div>
+
+        <div class="semester-title">Onaylanan Dersler</div>
+        <div class="table-responsive">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th>Ders Kodu</th>
+                <th>Ders Adı</th>
+                <th>T+U (AKTS)</th>
+                <th>Danışman Onayı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-badge">BİL 301</span></td>
+                <td>Veri Yapıları ve Algoritmalar</td>
+                <td>3+2 (6)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 305</span></td>
+                <td>Bilgisayar Mimarisi</td>
+                <td>3+0 (5)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 311</span></td>
+                <td>Sayısal Mantık Tasarımı</td>
+                <td>3+2 (5)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">MAT 205</span></td>
+                <td>Olasılık ve İstatistik</td>
+                <td>3+0 (4)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">BİL 321</span></td>
+                <td>Yazılım Mühendisliği Prensipleri</td>
+                <td>3+0 (5)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-badge">ENG 301</span></td>
+                <td>Technical English III</td>
+                <td>2+0 (3)</td>
+                <td><span class="status-chip status-chip--active">Onaylandı</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer--split">
+        <span class="modal-foot-note">Kayıt belgeniz e-imzalı olarak ÖBS üzerinden görüntülenebilir.</span>
+        <button type="button" class="btn-pdf" data-print>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Kayıt Belgesini Yazdır
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Karekodlu Resmi Öğrenci Belgesi Modalı -->
+  <div class="modal-overlay" id="docModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>Resmi e-İmzalı ve Karekodlu Öğrenci Belgesi</h3>
+        <button type="button" class="modal-close" id="closeDocModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="doc-preview">
+          <div class="doc-qr">
+            YÖKSİS<br>KAREKOD<br>DOĞRULAMA
+          </div>
+          <div class="doc-preview__head">
+            <h4>T.C. KARADENİZ TEKNİK ÜNİVERSİTESİ</h4>
+            <p>ÖĞRENCİ İŞLERİ DAİRE BAŞKANLIĞI</p>
+            <p style="margin-top:6px;font-size:11px;font-family:var(--mono);">Belge Doğrulama Kodu: KTU-2026-OBS-89412984</p>
+          </div>
+          <div class="doc-info-grid">
+            <div class="doc-info-label">Adı Soyadı:</div>
+            <div class="doc-info-val">Burak ARSLAN</div>
+            <div class="doc-info-label">T.C. Kimlik No:</div>
+            <div class="doc-info-val">382*****104</div>
+            <div class="doc-info-label">Öğrenci No:</div>
+            <div class="doc-info-val">412984</div>
+            <div class="doc-info-label">Fakülte:</div>
+            <div class="doc-info-val">Mühendislik Fakültesi</div>
+            <div class="doc-info-label">Bölüm / Program:</div>
+            <div class="doc-info-val">Bilgisayar Mühendisliği (%100 İngilizce)</div>
+            <div class="doc-info-label">Sınıf / Statü:</div>
+            <div class="doc-info-val">3. Sınıf · Aktif Kayıtlı Öğrenci</div>
+            <div class="doc-info-label">Kayıt Tarihi:</div>
+            <div class="doc-info-val">15.09.2024</div>
+            <div class="doc-info-label">Genel Not Ort.:</div>
+            <div class="doc-info-val">3.48 / 4.00</div>
+          </div>
+          <p style="font-size:12px;color:var(--slate-600);line-height:1.6;border-top:1px solid var(--slate-200);padding-top:12px;">
+            Yukarıda açık kimliği yazılı bulunan öğrencinin, 2026–2027 Eğitim-Öğretim Güz Yarıyılında Üniversitemizin kayıtlı öğrencisi olduğunu bildirir resmi belgedir. 5070 sayılı Elektronik İmza Kanunu uyarınca güvenli elektronik imza ile imzalanmıştır.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-pdf" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          e-İmzalı PDF İndir & Yazdır
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="studentToast" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="studentToastText">İşlem tamamlandı.</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const byId = (id) => document.getElementById(id);
+      const trMonths = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+
+      const tabCoursesBtn = byId("tabCoursesBtn");
+      const tabScheduleBtn = byId("tabScheduleBtn");
+      const tabExamsBtn = byId("tabExamsBtn");
+      const coursesCard = byId("coursesCard");
+      const scheduleCard = byId("scheduleCard");
+      const examsCard = byId("examsCard");
+      const backToCourses = byId("backToCourses");
+      const backToCourses2 = byId("backToCourses2");
+      const docModal = byId("docModal");
+      const openDocBtn = byId("openDocBtn");
+      const closeDocModal = byId("closeDocModal");
+      const transcriptModal = byId("transcriptModal");
+      const financeModal = byId("financeModal");
+      const messageModal = byId("messageModal");
+      const appointmentModal = byId("appointmentModal");
+      const inboxModal = byId("inboxModal");
+      const notificationsModal = byId("notificationsModal");
+      const registrationModal = byId("registrationModal");
+      const mobileNav = byId("studentMobileNav");
+      const toast = byId("studentToast");
+      const toastText = byId("studentToastText");
+
+      function showView(view) {
+        coursesCard.style.display = view === "courses" ? "block" : "none";
+        scheduleCard.classList.toggle("is-active", view === "schedule");
+        examsCard.style.display = view === "exams" ? "block" : "none";
+
+        tabCoursesBtn.classList.toggle("is-active", view === "courses");
+        tabScheduleBtn.classList.toggle("is-active", view === "schedule");
+        tabExamsBtn.classList.toggle("is-active", view === "exams");
+
+        if (mobileNav && ["courses", "schedule", "exams"].includes(view)) {
+          mobileNav.value = view;
+        }
+      }
+
+      tabCoursesBtn.addEventListener("click", () => showView("courses"));
+      tabScheduleBtn.addEventListener("click", () => showView("schedule"));
+      tabExamsBtn.addEventListener("click", () => showView("exams"));
+      if (backToCourses) backToCourses.addEventListener("click", () => showView("courses"));
+      if (backToCourses2) backToCourses2.addEventListener("click", () => showView("courses"));
+
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.add("is-active");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-active"), 3600);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const value = window.localStorage.getItem(key);
+          return value ? JSON.parse(value) : fallback;
+        } catch (error) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+          /* Depolama kapalıysa işlem sessizce devam eder. */
+        }
+      }
+
+      function readFlag(key) {
+        try {
+          return window.localStorage.getItem(key) === "1";
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function writeFlag(key, value) {
+        try {
+          window.localStorage.setItem(key, value ? "1" : "0");
+        } catch (error) {
+          /* yoksay */
+        }
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
+        });
+      }
+
+      function formatNow() {
+        const now = new Date();
+        return now.getDate() + " " + trMonths[now.getMonth()] + " " + now.getFullYear() + " · " +
+          String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      }
+
+      function formatDateInput(value) {
+        const parts = value.split("-");
+        if (parts.length !== 3) return value;
+        return Number(parts[2]) + " " + trMonths[Number(parts[1]) - 1] + " " + parts[0];
+      }
+
+      function getCurrentStudent() {
+        let session = null;
+        try {
+          session = JSON.parse(window.localStorage.getItem("ktu_auth_user") || "null");
+        } catch (error) {
+          session = null;
+        }
+        const no = session && session.role === "student" && session.username ? session.username : "412984";
+        const records = readJSON("ktu_admin_students_v2", []);
+        const record = Array.isArray(records)
+          ? records.find((item) => String(item.no) === String(no))
+          : null;
+        return { no: no, name: record ? record.name : "Öğrenci" };
+      }
+
+      // Modal yönetimi
+      let lastFocused = null;
+
+      function openModal(modal) {
+        if (!modal) return;
+        lastFocused = document.activeElement;
+        modal.classList.add("is-open");
+        document.body.classList.add("modal-open");
+        const focusTarget = modal.querySelector("input, select, textarea, button");
+        window.setTimeout(() => {
+          if (focusTarget && modal.classList.contains("is-open")) focusTarget.focus();
+        }, 70);
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        if (!document.querySelector(".modal-overlay.is-open")) {
+          document.body.classList.remove("modal-open");
+        }
+        if (lastFocused && document.contains(lastFocused)) {
+          lastFocused.focus();
+        }
+        lastFocused = null;
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (event) => {
+          if (event.target === overlay) closeModal(overlay);
+        });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((button) => {
+        button.addEventListener("click", () => closeModal(button.closest(".modal-overlay")));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const openOverlay = document.querySelector(".modal-overlay.is-open");
+        if (openOverlay) closeModal(openOverlay);
+      });
+
+      document.querySelectorAll("[data-print]").forEach((button) => {
+        button.addEventListener("click", () => window.print());
+      });
+
+      // Karekodlu belge
+      openDocBtn.addEventListener("click", () => openModal(docModal));
+      closeDocModal.addEventListener("click", () => closeModal(docModal));
+
+      // Modül erişimleri
+      byId("openTranscriptBtn").addEventListener("click", () => openModal(transcriptModal));
+      byId("openFinanceBtn").addEventListener("click", () => openModal(financeModal));
+      byId("openRegistrationBtn").addEventListener("click", () => openModal(registrationModal));
+      byId("openMessageBtn").addEventListener("click", () => openModal(messageModal));
+      byId("openAppointmentBtn").addEventListener("click", () => openModal(appointmentModal));
+      byId("btnMessages").addEventListener("click", () => {
+        renderInbox();
+        openModal(inboxModal);
+      });
+      byId("btnNotifications").addEventListener("click", () => {
+        renderNotifications();
+        openModal(notificationsModal);
+      });
+      byId("openMessageFromInbox").addEventListener("click", () => {
+        closeModal(inboxModal);
+        openModal(messageModal);
+      });
+
+      if (mobileNav) {
+        mobileNav.addEventListener("change", (event) => {
+          const value = event.target.value;
+          if (value === "courses" || value === "schedule" || value === "exams") {
+            showView(value);
+          } else if (value === "doc") {
+            openModal(docModal);
+          } else if (value === "transcript") {
+            openModal(transcriptModal);
+          } else if (value === "finance") {
+            openModal(financeModal);
+          } else if (value === "registration") {
+            openModal(registrationModal);
+          } else if (value === "messages") {
+            renderInbox();
+            openModal(inboxModal);
+          } else if (value === "notifications") {
+            renderNotifications();
+            openModal(notificationsModal);
+          }
+          mobileNav.value = "";
+        });
+      }
+
+      // Mali durum
+      const FINANCE_KEY = "ktu_obs_finance_paid";
+      const payFinanceBtn = byId("payFinanceBtn");
+      const financeTotal = byId("financeTotal");
+      const financePaid = byId("financePaid");
+      const financeRemaining = byId("financeRemaining");
+      const financeSpringStatus = byId("financeSpringStatus");
+      const financeSpringChannel = byId("financeSpringChannel");
+
+      function renderFinance() {
+        const paid = readFlag(FINANCE_KEY);
+        if (paid) {
+          financePaid.textContent = "3.010,00 TL";
+          financeRemaining.textContent = "0,00 TL";
+          financeRemaining.style.color = "var(--success)";
+          financeSpringStatus.textContent = "Ödendi";
+          financeSpringStatus.style.background = "var(--success-bg)";
+          financeSpringStatus.style.color = "var(--success)";
+          financeSpringStatus.style.border = "1px solid #a7f3d0";
+          financeSpringChannel.textContent = "Ziraat Bankası";
+          payFinanceBtn.disabled = true;
+          payFinanceBtn.textContent = "Ödeme Tamamlandı";
+        } else {
+          financePaid.textContent = "1.450,00 TL";
+          financeRemaining.textContent = "1.560,00 TL";
+          financeRemaining.style.color = "var(--warning)";
+          financeSpringStatus.textContent = "Ödeme Bekliyor";
+          financeSpringStatus.style.background = "var(--warning-bg)";
+          financeSpringStatus.style.color = "var(--warning)";
+          financeSpringStatus.style.border = "1px solid #fde68a";
+          financeSpringChannel.textContent = "—";
+          payFinanceBtn.disabled = false;
+          payFinanceBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Ödemeyi Tamamla';
+        }
+      }
+
+      payFinanceBtn.addEventListener("click", () => {
+        if (readFlag(FINANCE_KEY)) return;
+        writeFlag(FINANCE_KEY, true);
+        renderFinance();
+        showToast("1.560,00 TL tutarındaki katkı payı ödemesi başarıyla tamamlandı.");
+      });
+
+      renderFinance();
+
+      // Danışmana mesaj
+      const advisorMessageForm = byId("advisorMessageForm");
+      const messageSubject = byId("messageSubject");
+      const messageBody = byId("messageBody");
+      const messagePriority = byId("messagePriority");
+      const messageCharCount = byId("messageCharCount");
+      const MESSAGE_KEY = "ktu_obs_sent_messages";
+
+      messageBody.addEventListener("input", () => {
+        messageCharCount.textContent = messageBody.value.length + " / 500";
+      });
+
+      advisorMessageForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const subject = messageSubject.value.trim();
+        const body = messageBody.value.trim();
+
+        if (subject.length < 3) {
+          showToast("Lütfen geçerli bir mesaj konusu girin.");
+          messageSubject.focus();
+          return;
+        }
+
+        if (body.length < 10) {
+          showToast("Mesajınız en az 10 karakter olmalıdır.");
+          messageBody.focus();
+          return;
+        }
+
+        const student = getCurrentStudent();
+        const messages = readJSON(MESSAGE_KEY, []);
+        messages.unshift({
+          id: "m-" + Date.now(),
+          sender: "Siz",
+          avatar: "SZ",
+          studentNo: student.no,
+          studentName: student.name,
+          recipient: "Doç. Dr. Selçuk ÖZTÜRK",
+          subject: subject,
+          body: body,
+          priority: messagePriority.value,
+          date: formatNow(),
+          sent: true
+        });
+        writeJSON(MESSAGE_KEY, messages.slice(0, 40));
+
+        advisorMessageForm.reset();
+        messageCharCount.textContent = "0 / 500";
+        closeModal(messageModal);
+        renderInbox();
+        showToast("Mesajınız Doç. Dr. Selçuk ÖZTÜRK'e iletildi.");
+      });
+
+      // Mesaj kutusu
+      const inboxList = byId("inboxList");
+      const systemMessages = [
+        {
+          id: "sys-1",
+          sender: "Danışmanınız",
+          avatar: "SÖ",
+          subject: "Ders kaydı onayı hakkında",
+          body: "Burak merhaba, 2026–2027 Güz dönemi ders kaydın incelenerek onaylandı. BİL 301 dersinin laboratuvar şubesinde değişiklik talep etmişsin, kontenjan uygun olduğunda bilgilendireceğim.",
+          date: "24 Kasım 2026 · 09:40",
+          sent: false
+        },
+        {
+          id: "sys-2",
+          sender: "Öğrenci İşleri",
+          avatar: "Öİ",
+          subject: "Karekodlu öğrenci belgesi",
+          body: "ÖBS üzerinden ürettiğiniz karekodlu öğrenci belgesi YÖKSİS doğrulama sisteminde geçerlidir. Belge doğrulama kodu 24 saat boyunca sorgulanabilir.",
+          date: "22 Kasım 2026 · 14:05",
+          sent: false
+        },
+        {
+          id: "sys-3",
+          sender: "Kütüphane",
+          avatar: "KT",
+          subject: "Ödünç iade hatırlatması",
+          body: "Kütüphaneden ödünç aldığınız 'Introduction to Algorithms' kitabının iade tarihi 30 Kasım 2026'dır. Gecikme durumunda günlük ceza uygulanacağını hatırlatırız.",
+          date: "20 Kasım 2026 · 11:25",
+          sent: false
+        }
+      ];
+
+      function renderInbox() {
+        const sentMessages = readJSON(MESSAGE_KEY, []);
+        const allMessages = sentMessages.concat(systemMessages);
+
+        inboxList.innerHTML = allMessages.map((message) => {
+          return '<div class="msg-item" data-msg-id="' + escapeHtml(message.id) + '">' +
+            '<button type="button" class="msg-item__head">' +
+              '<span class="msg-avatar' + (message.sent ? " msg-avatar--sent" : "") + '">' + escapeHtml(message.avatar) + '</span>' +
+              '<span class="msg-main">' +
+                '<span class="msg-meta"><span class="msg-sender">' + escapeHtml(message.sender) + '</span><span class="msg-date">' + escapeHtml(message.date) + '</span></span>' +
+                '<span class="msg-subject">' + escapeHtml(message.subject) + '</span>' +
+                '<span class="msg-preview">' + escapeHtml(message.body) + '</span>' +
+              '</span>' +
+            '</button>' +
+            '<div class="msg-body">' + escapeHtml(message.body) + '</div>' +
+          '</div>';
+        }).join("");
+
+        if (!inboxList.children.length) {
+          inboxList.innerHTML = '<div class="msg-empty">Mesaj kutunuz boş.</div>';
+        }
+      }
+
+      inboxList.addEventListener("click", (event) => {
+        const head = event.target.closest(".msg-item__head");
+        if (!head) return;
+        head.parentElement.classList.toggle("is-open");
+      });
+
+      // Danışman randevusu
+      const appointmentForm = byId("appointmentForm");
+      const appointmentDate = byId("appointmentDate");
+      const appointmentStatus = byId("appointmentStatus");
+      const APPOINTMENT_KEY = "ktu_obs_advisor_appointment";
+
+      const today = new Date();
+      const todayValue = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+      appointmentDate.min = todayValue;
+
+      function renderAppointment() {
+        const appointment = readJSON(APPOINTMENT_KEY, null);
+        if (!appointment) {
+          appointmentStatus.classList.remove("is-visible");
+          appointmentStatus.textContent = "";
+          return;
+        }
+
+        appointmentStatus.textContent = "Randevu talebiniz: " + appointment.date + " · " + appointment.time +
+          " — " + appointment.subject + " (Onay bekliyor)";
+        appointmentStatus.classList.add("is-visible");
+      }
+
+      appointmentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!appointmentDate.value) {
+          showToast("Lütfen randevu tarihi seçin.");
+          appointmentDate.focus();
+          return;
+        }
+
+        if (appointmentDate.value < todayValue) {
+          showToast("Geçmiş bir tarih için randevu talebi oluşturulamaz.");
+          appointmentDate.focus();
+          return;
+        }
+
+        const appointment = {
+          date: formatDateInput(appointmentDate.value),
+          time: byId("appointmentTime").value,
+          subject: byId("appointmentSubject").value,
+          note: byId("appointmentNote").value.trim(),
+          createdAt: Date.now()
+        };
+
+        writeJSON(APPOINTMENT_KEY, appointment);
+        renderAppointment();
+        closeModal(appointmentModal);
+        showToast("Randevu talebiniz danışman onayına gönderildi.");
+      });
+
+      renderAppointment();
+
+      // Bildirimler
+      const notifications = [
+        {
+          id: "n-1",
+          title: "Final sınav takvimi yayımlandı",
+          text: "2026–2027 Güz yarıyılı final sınav çizelgesi ÖBS üzerinden erişime açıldı.",
+          date: "24 Kasım 2026 · 10:15"
+        },
+        {
+          id: "n-2",
+          title: "Danışmanınızdan yeni mesaj",
+          text: "Ders kaydı onayınız ve laboratuvar şube talebiniz hakkında bilgilendirme geldi.",
+          date: "24 Kasım 2026 · 09:40"
+        },
+        {
+          id: "n-3",
+          title: "Kütüphane sınav dönemi düzeni",
+          text: "Merkez Kütüphane sınav dönemi boyunca 7/24 hizmet verecektir.",
+          date: "16 Kasım 2026 · 08:30"
+        },
+        {
+          id: "n-4",
+          title: "Harç ödemesi başarıyla alındı",
+          text: "2026–2027 Güz yarıyılı katkı payı ödemeniz Ziraat Bankası üzerinden tahsil edildi.",
+          date: "12 Eylül 2026 · 11:05"
+        }
+      ];
+      const NOTIF_READ_KEY = "ktu_obs_notifications_read";
+      const notifList = byId("notifList");
+      const notifSummary = byId("notifSummary");
+      const notifDot = byId("notifDot");
+
+      function getReadNotifications() {
+        const stored = readJSON(NOTIF_READ_KEY, []);
+        return Array.isArray(stored) ? stored : [];
+      }
+
+      function renderNotifications() {
+        const readIds = getReadNotifications();
+        notifList.innerHTML = notifications.map((notification) => {
+          const isRead = readIds.includes(notification.id);
+          return '<button type="button" class="notif-item' + (isRead ? " is-read" : "") + '" data-notif-id="' + notification.id + '">' +
+            '<span class="notif-dot" aria-hidden="true"></span>' +
+            '<span class="notif-main">' +
+              '<span class="notif-title">' + notification.title + '</span>' +
+              '<span class="notif-text">' + notification.text + '</span>' +
+              '<span class="notif-time">' + notification.date + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join("");
+
+        const unreadCount = notifications.length - readIds.length;
+        if (notifDot) notifDot.style.display = unreadCount > 0 ? "" : "none";
+        if (notifSummary) {
+          notifSummary.textContent = unreadCount > 0
+            ? unreadCount + " okunmamış bildiriminiz var."
+            : "Tüm bildirimler okundu.";
+        }
+      }
+
+      notifList.addEventListener("click", (event) => {
+        const item = event.target.closest(".notif-item");
+        if (!item) return;
+        const notificationId = item.dataset.notifId;
+        const readIds = getReadNotifications();
+        if (!readIds.includes(notificationId)) {
+          readIds.push(notificationId);
+          writeJSON(NOTIF_READ_KEY, readIds);
+          renderNotifications();
+        }
+      });
+
+      byId("markAllReadBtn").addEventListener("click", () => {
+        writeJSON(NOTIF_READ_KEY, notifications.map((notification) => notification.id));
+        renderNotifications();
+        showToast("Tüm bildirimler okundu olarak işaretlendi.");
+      });
+
+      renderInbox();
+      renderNotifications();
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00243f">
+  <title>Merkezi Kimlik Doğrulama Servisi | Karadeniz Teknik Üniversitesi</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ktu-navy: #00243f;
+      --ktu-navy-deep: #00182c;
+      --ktu-blue: #005a9c;
+      --ktu-blue-hover: #00477d;
+      --ktu-accent: #1b71ac;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --paper: #ffffff;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --success: #047857;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--slate-800);
+      background-color: #eef2f6;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 90, 156, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 36, 63, 0.06) 0px, transparent 50%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    /* Top Bar */
+    .gov-bar {
+      background: var(--ktu-navy-deep);
+      color: #94a3b8;
+      font-size: 11.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 0;
+    }
+    .gov-bar__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gov-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 500;
+    }
+    .gov-bar__left span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gov-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .gov-bar__right a {
+      color: #cbd5e1;
+      transition: color .15s;
+    }
+    .gov-bar__right a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Header */
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .auth-brand img {
+      height: 48px;
+      width: auto;
+    }
+    .auth-brand__divider {
+      width: 1px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .auth-brand__text {
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-brand__title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .auth-brand__sub {
+      font-size: 11.5px;
+      color: #93c5fd;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .auth-header__return {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      transition: all .18s;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .auth-header__return:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Page Content */
+    .auth-container {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Left Info Column */
+    .auth-info {
+      padding-top: 8px;
+    }
+    .auth-info__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(0, 90, 156, 0.08);
+      border: 1px solid rgba(0, 90, 156, 0.2);
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ktu-blue);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .auth-info h1 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .auth-info__lead {
+      font-size: 15.5px;
+      color: var(--slate-600);
+      line-height: 1.65;
+      margin-bottom: 30px;
+    }
+
+    .notice-card {
+      background: var(--paper);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--ktu-blue);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .notice-card__title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ktu-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .notice-card p {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    .security-guidelines {
+      background: var(--paper);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .security-guidelines h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guideline-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+    .guideline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+    .guideline-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ktu-blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .support-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-200);
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+    .support-footer a {
+      color: var(--ktu-blue);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Right Auth Form Card */
+    .auth-card {
+      background: var(--paper);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 36, 63, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    /* Tab switcher */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .auth-tab {
+      padding: 13px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--slate-600);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      transition: all .15s;
+    }
+    .auth-tab:hover {
+      color: var(--ktu-navy);
+      background: rgba(0, 0, 0, 0.02);
+    }
+    .auth-tab.is-active {
+      color: var(--ktu-blue);
+      background: var(--paper);
+      border-bottom-color: var(--ktu-blue);
+    }
+
+    .auth-body {
+      padding: 28px 30px 32px;
+    }
+
+    .auth-role-desc {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--slate-600);
+      margin-bottom: 22px;
+    }
+    .auth-role-desc svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ktu-blue);
+      flex-shrink: 0;
+    }
+
+    /* Form Fields */
+    .form-field {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .form-input-wrap {
+      position: relative;
+    }
+    .form-control {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ktu-blue);
+      box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.12);
+    }
+    .form-control::placeholder {
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--slate-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color .15s;
+    }
+    .toggle-pass-btn:hover {
+      color: var(--slate-600);
+    }
+
+    /* Captcha block */
+    .captcha-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 40px;
+      gap: 10px;
+      align-items: center;
+    }
+    .captcha-display {
+      height: 44px;
+      background: #e2e8f0;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #1e293b;
+      user-select: none;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,.03) 10px, rgba(0,0,0,.03) 20px);
+    }
+    .captcha-refresh {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      color: var(--slate-600);
+      transition: all .15s;
+    }
+    .captcha-refresh:hover {
+      background: var(--slate-200);
+      color: var(--slate-800);
+    }
+
+    .caps-warn {
+      display: none;
+      font-size: 11.5px;
+      color: #b45309;
+      margin-top: 4px;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Form options */
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 22px;
+      font-size: 12.5px;
+    }
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+    .form-checkbox input {
+      accent-color: var(--ktu-blue);
+      width: 15px;
+      height: 15px;
+    }
+    .forgot-link {
+      color: var(--ktu-blue);
+      font-weight: 600;
+      transition: color .15s;
+    }
+    .forgot-link:hover {
+      color: var(--ktu-blue-hover);
+      text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn-submit {
+      width: 100%;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ktu-blue);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      transition: background .15s, transform .1s;
+    }
+    .btn-submit:hover {
+      background: var(--ktu-blue-hover);
+    }
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .divider-text {
+      position: relative;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .divider-text::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 1px;
+      background: var(--slate-200);
+    }
+    .divider-text span {
+      position: relative;
+      background: var(--paper);
+      padding: 0 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* e-Devlet Button */
+    .btn-edevlet {
+      width: 100%;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
+      color: #b91c1c;
+      border: 1.5px solid #b91c1c;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all .15s;
+    }
+    .btn-edevlet:hover {
+      background: #fef2f2;
+      border-color: #991b1b;
+      color: #991b1b;
+    }
+    .edevlet-flag {
+      width: 22px;
+      height: 16px;
+      background: #b91c1c;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    /* Demo Quick Jump Box */
+    .demo-jump-box {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+    }
+    .demo-jump-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .demo-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      color: var(--slate-700);
+      transition: all .15s;
+    }
+    .demo-btn:hover {
+      border-color: var(--ktu-blue);
+      color: var(--ktu-blue);
+      background: #f0f7ff;
+    }
+    .demo-btn--full {
+      grid-column: span 2;
+    }
+    .demo-hint {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--slate-600);
+    }
+
+    /* Error Box */
+    .auth-error {
+      display: none;
+      padding: 12px 14px;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      color: var(--danger);
+      font-size: 12.5px;
+      margin-bottom: 16px;
+      align-items: center;
+      gap: 8px;
+    }
+    .auth-error.is-active {
+      display: flex;
+    }
+
+    /* Footer */
+    .auth-footer {
+      background: var(--ktu-navy-deep);
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: auto;
+    }
+    .auth-footer__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .auth-footer__links {
+      display: flex;
+      gap: 20px;
+    }
+    .auth-footer__links a {
+      color: #cbd5e1;
+      transition: color .15s;
+    }
+    .auth-footer__links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 24px auto;
+      }
+      .auth-info {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gov-bar__right {
+        display: none;
+      }
+      .gov-bar__inner {
+        padding: 0 16px;
+      }
+      .gov-bar__left span {
+        font-size: 11px;
+      }
+      .auth-header__inner {
+        padding: 12px 16px;
+      }
+      .auth-brand img {
+        height: 36px;
+      }
+      .auth-brand__divider,
+      .auth-brand__sub {
+        display: none;
+      }
+      .auth-brand__title {
+        font-size: 14.5px;
+      }
+      .auth-header__return {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .auth-header__return span.btn-text {
+        display: none;
+      }
+      .auth-container {
+        padding: 0 16px;
+        margin: 16px auto 32px;
+      }
+      .auth-body {
+        padding: 22px 18px 24px;
+      }
+      .auth-tab {
+        font-size: 11px;
+        padding: 10px 4px;
+      }
+      .auth-footer__inner {
+        padding: 0 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .auth-footer__links {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/site-header.css">
+</head>
+<body>
+
+  <!-- Kurumsal Üst Bilgi Çubuğu -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <nav class="topbar__links" aria-label="Kurumsal bağlantılar">
+        <a href="https://www.ktu.edu.tr/arastirmauniversitesi" target="_blank" rel="noopener noreferrer">Araştırma
+          Üniversitesi</a>
+        <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer">Kütüphane</a>
+        <a href="https://uek.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UZEM</a>
+        <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer">Akademik
+          Takvim</a>
+      </nav>
+      <nav class="topbar__actions" aria-label="Dil ve hesap bağlantıları">
+        <a href="https://www.ktu.edu.tr/en" lang="en" hreflang="en">EN</a>
+        <a href="giris.html">Bilgi Sistemi</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Kurumsal Başlık -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+
+      <div class="site-header__navigation">
+        <nav class="primary-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="index.html#universite">Üniversite</a></li>
+            <li><a href="index.html#akademik">Akademik</a></li>
+            <li><a href="index.html#kampus">Kampüs</a></li>
+            <li><a href="index.html#duyurular">Duyurular</a></li>
+            <li><a href="index.html#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a class="header-login" href="giris.html">Bilgi Sistemi</a>
+          <a class="btn btn--primary btn--sm header-apply" href="index.html#basvuru">Başvuru</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            aria-label="Menüyü aç">
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle"
+    aria-hidden="true" inert>
+    <div class="mobile-menu__top">
+      <a class="mobile-menu__brand" href="index.html" data-menu-link
+        aria-label="Karadeniz Teknik Üniversitesi ana sayfa">
+        <img src="assets/logo.png" width="600" height="266" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+      <button class="mobile-menu__close" type="button" data-menu-close aria-label="Menüyü kapat">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="mobile-menu__body">
+      <h2 class="sr-only" id="mobileMenuTitle">Site menüsü</h2>
+      <p class="eyebrow">Menü</p>
+      <nav aria-label="Mobil ana menü">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#universite" data-menu-link><span aria-hidden="true">01</span>Üniversite</a></li>
+          <li><a href="index.html#akademik" data-menu-link><span aria-hidden="true">02</span>Akademik</a></li>
+          <li><a href="index.html#kampus" data-menu-link><span aria-hidden="true">03</span>Kampüs</a></li>
+          <li><a href="index.html#duyurular" data-menu-link><span aria-hidden="true">04</span>Duyurular</a></li>
+          <li><a href="index.html#iletisim" data-menu-link><span aria-hidden="true">05</span>İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__actions">
+        <a class="btn btn--primary btn--block" href="index.html#basvuru" data-menu-link>Başvuru</a>
+        <a class="btn btn--outline btn--block" href="giris.html">Bilgi Sistemi Girişi</a>
+      </div>
+
+      <div class="mobile-menu__contact">
+        <p><a href="tel:+904623773000">+90 462 377 30 00</a></p>
+        <p><a href="mailto:kik@ktu.edu.tr">kik@ktu.edu.tr</a></p>
+        <p>Kanuni Kampüsü, 61080 Ortahisar / Trabzon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="auth-container">
+    <!-- Left Info & Guidelines -->
+    <div class="auth-info">
+      <span class="auth-info__badge">Kurumsal Bilgi Sistemleri</span>
+      <h1>KTÜ Kampüs Portallarına Güvenli Erişim</h1>
+      <p class="auth-info__lead">
+        Öğrenci Bilgi Sistemi (ÖBS), Akademik Bilgi Sistemi (BYS) ve Yönetici & Bilgi İşlem Portalı'na tek bir güvenli kimlik doğrulama noktası üzerinden erişebilirsiniz.
+      </p>
+
+      <div class="notice-card">
+        <div class="notice-card__title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          2026–2027 Güz Yarıyılı Bilgilendirmesi
+        </div>
+        <p>
+          Final sınav programları ve mazeret sınavı başvuru sonuçları ilgili fakültelerin kurullarınca onaylanarak portallara aktarılmıştır. Ders kaydı ve onay işlemlerinizi portalınızdan takip edebilirsiniz.
+        </p>
+      </div>
+
+      <div class="security-guidelines">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Bilgi Güvenliği İlkeleri
+        </h3>
+        <ul class="guideline-list">
+          <li class="guideline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Şifrenizi hiçbir koşulda üçüncü şahıslarla veya e-posta yoluyla kimseyle paylaşmayınız.</span>
+          </li>
+          <li class="guideline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Ortak kullanılan bilgisayarlarda işleminiz bittiğinde mutlaka <strong>"Güvenli Çıkış"</strong> butonunu kullanınız.</span>
+          </li>
+          <li class="guideline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Tarayıcınızın adres çubuğunda <strong>https://</strong> bağlantısının ve SSL güvenlik sertifikasının bulunduğunu doğrulayınız.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="support-footer">
+        <span>Teknik Destek: <strong>Dahili 3000</strong></span>
+        <span>E-posta: <a href="mailto:destek@ktu.edu.tr">destek@ktu.edu.tr</a></span>
+        <span>BİDB / Kanuni Yerleşkesi</span>
+      </div>
+    </div>
+
+    <!-- Right Login Box -->
+    <div class="auth-card">
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab is-active" data-role="student" role="tab" aria-selected="true">Öğrenci</button>
+        <button class="auth-tab" data-role="teacher" role="tab" aria-selected="false">Akademisyen</button>
+        <button class="auth-tab" data-role="admin" role="tab" aria-selected="false">Yönetici / BİDB</button>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-role-desc" id="roleDesc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="roleDescText">Öğrenci Numarası veya T.C. Kimlik No ile giriş yapınız.</span>
+        </div>
+
+        <div class="auth-error" id="authError">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="authErrorText">Hatalı kullanıcı adı veya şifre girdiniz.</span>
+        </div>
+
+        <form id="authForm" autocomplete="off">
+          <div class="form-field">
+            <label class="form-label" for="usernameInput">
+              <span id="usernameLabel">Öğrenci Numarası / T.C. Kimlik</span>
+            </label>
+            <div class="form-input-wrap">
+              <input type="text" id="usernameInput" class="form-control" placeholder="Örn: 412984 veya T.C. Kimlik No" required autofocus>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="passwordInput">
+              <span>Şifre</span>
+            </label>
+            <div class="form-input-wrap">
+              <input type="password" id="passwordInput" class="form-control" placeholder="BYS / Portal Şifreniz" required>
+              <button type="button" class="toggle-pass-btn" id="togglePass" aria-label="Şifreyi Göster">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="caps-warn" id="capsWarn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Caps Lock (Büyük Harf) tuşu açık.
+            </div>
+          </div>
+
+          <!-- Captcha Row -->
+          <div class="form-field">
+            <label class="form-label" for="captchaInput">
+              <span>Güvenlik Kodu</span>
+            </label>
+            <div class="captcha-row">
+              <div class="captcha-display" id="captchaCode">7K4B</div>
+              <input type="text" id="captchaInput" class="form-control" placeholder="Kodu giriniz" maxlength="4" required>
+              <button type="button" class="captcha-refresh" id="refreshCaptcha" title="Kodu Yenile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="form-checkbox">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Oturumumu açık tut</span>
+            </label>
+            <a href="https://bys.ktu.edu.tr/sifremiunuttum" target="_blank" rel="noopener noreferrer" class="forgot-link">Şifremi Unuttum</a>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span>Sisteme Giriş Yap</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="divider-text">
+          <span>veya</span>
+        </div>
+
+        <button type="button" class="btn-edevlet" id="edevletBtn">
+          <span class="edevlet-flag">TR</span>
+          <span>e-Devlet Kapısı ile Giriş Yap</span>
+        </button>
+
+        <!-- Demo Hızlı Geçiş -->
+        <div class="demo-jump-box">
+          <div class="demo-jump-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            Hızlı Portal Doğrudan Erişim
+          </div>
+          <div class="demo-buttons">
+            <a href="portal-ogrenci.html" class="demo-btn">Öğrenci Portalı →</a>
+            <a href="portal-ogretmen.html" class="demo-btn">Öğretmen Portalı →</a>
+            <a href="admin.html" class="demo-btn demo-btn--full">Yönetici Paneli (Duyuru & BİDB) →</a>
+          </div>
+          <p class="demo-hint">Yönetici panelinden eklenen öğrenci ve akademisyenler, kendi numaraları ve belirlenen şifreleri ile giriş yapar. Varsayılan demo şifreleri: öğrenci/akademisyen <strong>123456</strong>, yönetici <strong>admin123</strong> (kullanıcı: <strong>admin</strong>).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="auth-footer">
+    <div class="auth-footer__inner">
+      <p>© 2026 Karadeniz Teknik Üniversitesi · Bilgi İşlem Daire Başkanlığı. Tüm hakları saklıdır.</p>
+      <div class="auth-footer__links">
+        <a href="https://www.ktu.edu.tr/kvkb/aydinlatmametni" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>
+        <a href="https://www.ktu.edu.tr/engelli" target="_blank" rel="noopener noreferrer">Erişilebilirlik</a>
+        <a href="https://bilgislem.ktu.edu.tr/iletisim" target="_blank" rel="noopener noreferrer">BİDB İletişim</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function hashPassword(value) {
+        const text = "ktu-panel::" + String(value);
+        let a = 2166136261;
+        let b = 2654435769;
+        for (let i = 0; i < text.length; i += 1) {
+          const code = text.charCodeAt(i);
+          a = Math.imul(a ^ code, 16777619) >>> 0;
+          b = Math.imul(b + code + i, 2246822519) >>> 0;
+        }
+        a ^= a >>> 16;
+        a = Math.imul(a, 2246822507) >>> 0;
+        b ^= b >>> 13;
+        b = Math.imul(b, 3266489909) >>> 0;
+        return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const value = window.localStorage.getItem(key);
+          return value ? JSON.parse(value) : fallback;
+        } catch (error) {
+          return fallback;
+        }
+      }
+
+      const tabs = document.querySelectorAll(".auth-tab");
+      const usernameLabel = document.getElementById("usernameLabel");
+      const usernameInput = document.getElementById("usernameInput");
+      const roleDescText = document.getElementById("roleDescText");
+      const authForm = document.getElementById("authForm");
+      const authError = document.getElementById("authError");
+      const authErrorText = document.getElementById("authErrorText");
+      const submitBtn = document.getElementById("submitBtn");
+      const captchaCode = document.getElementById("captchaCode");
+      const captchaInput = document.getElementById("captchaInput");
+      const refreshCaptcha = document.getElementById("refreshCaptcha");
+      const togglePass = document.getElementById("togglePass");
+      const passwordInput = document.getElementById("passwordInput");
+      const capsWarn = document.getElementById("capsWarn");
+      const edevletBtn = document.getElementById("edevletBtn");
+
+      const roleConfigs = {
+        student: {
+          label: "Öğrenci Numarası veya T.C. Kimlik No",
+          placeholder: "Örn: 412984 veya 11 haneli T.C. Kimlik",
+          desc: "Öğrenci Numarası veya T.C. Kimlik No ile giriş yapınız.",
+          redirect: "portal-ogrenci.html",
+          defaultUser: "412984"
+        },
+        teacher: {
+          label: "Sicil No veya Kurumsal E-Posta",
+          placeholder: "Örn: AK-10492 veya AK-10492@ktu.edu.tr",
+          desc: "Akademik Personel Sicil No ile giriş yapınız.",
+          redirect: "portal-ogretmen.html",
+          defaultUser: "AK-10492"
+        },
+        admin: {
+          label: "Yönetici Kullanıcı Adı / Sicil",
+          placeholder: "Örn: admin veya BİDB Personel No",
+          desc: "Bilgi İşlem Daire Bşk. ve Sistem Yöneticisi kimliği ile giriş yapınız.",
+          redirect: "admin.html",
+          defaultUser: "admin"
+        }
+      };
+
+      let activeRole = "student";
+
+      // URL parametresi kontrolü (?rol=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const rolParam = urlParams.get("rol");
+      if (rolParam && roleConfigs[rolParam]) {
+        activeRole = rolParam;
+      }
+
+      function generateCaptcha() {
+        const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+        let code = "";
+        for (let i = 0; i < 4; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        captchaCode.textContent = code;
+      }
+
+      function setRole(roleKey) {
+        if (!roleConfigs[roleKey]) return;
+        activeRole = roleKey;
+        const cfg = roleConfigs[roleKey];
+
+        usernameLabel.textContent = cfg.label;
+        usernameInput.placeholder = cfg.placeholder;
+        roleDescText.textContent = cfg.desc;
+        authError.classList.remove("is-active");
+
+        tabs.forEach((tab) => {
+          const match = tab.dataset.role === roleKey;
+          tab.classList.toggle("is-active", match);
+          tab.setAttribute("aria-selected", String(match));
+        });
+      }
+
+      setRole(activeRole);
+      generateCaptcha();
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => setRole(tab.dataset.role));
+      });
+
+      refreshCaptcha.addEventListener("click", () => {
+        generateCaptcha();
+        captchaInput.value = "";
+        captchaInput.focus();
+      });
+
+      // Şifre Göster / Gizle
+      togglePass.addEventListener("click", () => {
+        const isPass = passwordInput.type === "password";
+        passwordInput.type = isPass ? "text" : "password";
+        togglePass.innerHTML = isPass
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      });
+
+      // Caps Lock tespiti
+      passwordInput.addEventListener("keyup", (e) => {
+        if (e.getModifierState && e.getModifierState("CapsLock")) {
+          capsWarn.style.display = "flex";
+        } else {
+          capsWarn.style.display = "none";
+        }
+      });
+
+      // e-Devlet Girişi simülasyonu
+      edevletBtn.addEventListener("click", () => {
+        submitBtn.innerHTML = '<span>e-Devlet ile Doğrulanıyor...</span>';
+        setTimeout(() => {
+          window.location.href = roleConfigs[activeRole].redirect;
+        }, 600);
+      });
+
+      // Form Gönderimi
+      const STUDENT_KEY = "ktu_admin_students_v2";
+      const TEACHER_KEY = "ktu_admin_teachers_v2";
+      const ADMIN_PASSWORD_KEY = "ktu_admin_password_v1";
+      const DEFAULT_PASSWORD_HASH = hashPassword("123456");
+      const DEFAULT_ADMIN_PASSWORD_HASH = hashPassword("admin123");
+
+      function showAuthError(message) {
+        authError.classList.add("is-active");
+        authErrorText.textContent = message;
+        passwordInput.value = "";
+        captchaInput.value = "";
+        generateCaptcha();
+        passwordInput.focus();
+      }
+
+      function findRecord(role, username) {
+        const list = readJSON(role === "student" ? STUDENT_KEY : TEACHER_KEY, []);
+        if (!Array.isArray(list) || !username) return null;
+        const value = username.toLowerCase();
+        return list.find((record) => {
+          const no = String(record.no || "").trim().toLowerCase();
+          return no === value || (role === "teacher" && no + "@ktu.edu.tr" === value);
+        }) || null;
+      }
+
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = usernameInput.value.trim();
+        const pass = passwordInput.value;
+        const code = captchaInput.value.trim().toUpperCase();
+
+        if (code !== captchaCode.textContent.trim().toUpperCase()) {
+          showAuthError("Güvenlik kodu uyuşmuyor. Lütfen tekrar giriniz.");
+          captchaInput.focus();
+          return;
+        }
+
+        let expectedHash = null;
+
+        if (activeRole === "admin") {
+          if (user.toLowerCase() !== "admin") {
+            showAuthError("Yönetici kullanıcı adı hatalı.");
+            return;
+          }
+          expectedHash = readJSON(ADMIN_PASSWORD_KEY, null) || DEFAULT_ADMIN_PASSWORD_HASH;
+        } else {
+          const record = findRecord(activeRole, user);
+          if (!record) {
+            showAuthError(activeRole === "student"
+              ? "Bu öğrenci numarasına ait kayıt bulunamadı."
+              : "Bu sicil numarasına ait kayıt bulunamadı.");
+            return;
+          }
+          if (record.status && record.status !== "Aktif") {
+            showAuthError("Hesabınız " + record.status + " durumunda olduğu için giriş yapılamıyor.");
+            return;
+          }
+          expectedHash = record.passwordHash || DEFAULT_PASSWORD_HASH;
+        }
+
+        if (hashPassword(pass) !== expectedHash) {
+          showAuthError("Hatalı kullanıcı adı veya şifre girdiniz.");
+          return;
+        }
+
+        authError.classList.remove("is-active");
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="10"/></svg> <span>Oturum Açılıyor...</span>';
+
+        setTimeout(() => {
+          window.localStorage.setItem("ktu_auth_user", JSON.stringify({
+            role: activeRole,
+            username: user,
+            loginTime: new Date().toISOString()
+          }));
+          window.location.href = roleConfigs[activeRole].redirect;
+        }, 500);
+      });
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
